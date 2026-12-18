@@ -1,0 +1,27 @@
+flowchart TB
+  subgraph BD[Bid Desk]
+    A1[Create tender, upload package] --> A2[Check extracted items]
+    A3[Resolve conflicts] --> A4[Assign tasks]
+    A5[Assemble and final check] --> A6[Sign, upload to portal outside system]
+  end
+  subgraph SYS[System]
+    S1[Parse and extract] --> S2[Conflicts, checklist, assessment]
+    S3[Compliance proposals]
+  end
+  subgraph MG[Manager]
+    M1[Go/no-go] 
+    M2[Final approval]
+  end
+  subgraph PS[Pre-Sales]
+    P1[Upload product documents] --> P2[Review compliance, get OEM confirmation]
+  end
+  subgraph FN[Finance and Commercial]
+    F1[Provide documents, EMD, PBG inputs]
+    F2[Pricing]
+  end
+  A1 --> S1
+  S2 --> A2 --> A3 --> M1
+  M1 -- go --> A4
+  A4 --> P1 & F1
+  P1 --> S3 --> P2
+  P2 & F1 & F2 --> A5 --> M2 --> A6

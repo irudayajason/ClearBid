@@ -1,0 +1,14 @@
+flowchart LR
+  A[Validate file] --> B[Page triage]
+  B --> C{Text OK?}
+  C -- yes --> D[Layout and table parse]
+  C -- no --> E[OCR]
+  E --> D
+  D --> F[CDR]
+  F --> G[Structured extractors: rules, templates, tables]
+  F --> H[Exhaustive LLM extraction]
+  G & H --> I[Validate and verify quotes]
+  I --> J[Reconcile across documents]
+  J --> K[Eligibility rules]
+  J --> L[Compliance mapping with retrieval]
+  K & L --> M[Human review]

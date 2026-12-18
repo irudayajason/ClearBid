@@ -1,0 +1,10 @@
+stateDiagram-v2
+  [*] --> queued
+  queued --> leased: worker leases
+  leased --> running: first heartbeat
+  running --> succeeded: valid result
+  running --> queued: lease expired or retryable, attempt under 3
+  running --> failed: non-retryable or attempts exhausted
+  queued --> cancelled
+  running --> cancelled
+  failed --> queued: human retry

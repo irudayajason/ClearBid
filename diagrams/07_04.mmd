@@ -1,0 +1,14 @@
+stateDiagram-v2
+  [*] --> proposed
+  proposed --> in_review: Reviewer opens
+  in_review --> approved
+  in_review --> corrected
+  in_review --> rejected
+  corrected --> oem_pending: OEM sign-off requested
+  approved --> oem_pending: OEM sign-off requested
+  oem_pending --> oem_confirmed: Email attached
+  oem_pending --> corrected: OEM disagrees
+  approved --> stale: Source changed
+  corrected --> stale: Source changed
+  oem_confirmed --> stale: Source changed
+  stale --> in_review

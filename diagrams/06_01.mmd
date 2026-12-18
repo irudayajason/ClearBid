@@ -1,0 +1,22 @@
+erDiagram
+  ORGANIZATION ||--o{ APP_USER : has
+  ORGANIZATION ||--o{ TENDER : owns
+  APP_USER }o--o{ ROLE : granted
+  TENDER ||--o{ DOCUMENT : contains
+  DOCUMENT ||--o{ DOCUMENT_VERSION : versions
+  DOCUMENT_VERSION ||--o| CANONICAL_DOCUMENT : parsed_to
+  TENDER ||--o{ REQUIREMENT : has
+  REQUIREMENT ||--o{ EVIDENCE_REF : cites
+  TENDER ||--o{ CONFLICT : has
+  REQUIREMENT ||--o{ COMPLIANCE_RESULT : assessed_by
+  COMPLIANCE_RESULT ||--o{ EVIDENCE_REF : cites
+  PRODUCT }o--|| OEM : made_by
+  PRODUCT ||--o{ DOCUMENT : described_by
+  ORGANIZATION ||--o{ COMPANY_EVIDENCE : holds
+  TENDER ||--o{ TASK : tracks
+  TENDER ||--o{ CHECKLIST_ITEM : requires
+  TENDER ||--o{ DECISION : records
+  TENDER ||--o{ JOB : runs
+  JOB ||--o{ RUN_MANIFEST : produces
+  FEEDBACK }o--|| APP_USER : by
+  AUDIT_EVENT }o--|| ORGANIZATION : in

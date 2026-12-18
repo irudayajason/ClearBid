@@ -1,0 +1,13 @@
+flowchart LR
+  R[Reviewer corrects] --> FB[Feedback record]
+  FB --> TRI[Weekly error triage by reason code]
+  TRI --> CAND[Candidate: rule, prompt, synonym, parser, retrieval]
+  TRI --> DS[Promote verified cases to eval set]
+  CAND --> REG[Regression on eval set]
+  DS --> REG
+  REG -- passes gate --> PK[New intelligence pack]
+  REG -- fails --> CAND
+  PK --> AP[AI Steward approves]
+  AP --> ACT[Activate, keep prior pack]
+  ACT --> MON[Monitor correction rate]
+  MON --> R

@@ -1,0 +1,7 @@
+flowchart LR
+  Q[Requirement] --> QG[Query terms and paraphrase]
+  QG --> K[BM25-like FTS]
+  QG --> V[Vector search]
+  K & V --> F[Reciprocal rank fusion]
+  F --> R[Cross-encoder rerank]
+  R --> CTX[Top passages + neighbouring block]

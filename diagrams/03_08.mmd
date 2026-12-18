@@ -1,0 +1,12 @@
+flowchart TD
+  F[Worker crash, sleep or power loss] --> H[Heartbeat stops]
+  H --> E[Lease expires]
+  E --> Q{Attempts under 3?}
+  Q -- yes --> R[Re-queue with checkpoint]
+  R --> W[Any worker resumes]
+  Q -- no --> X[Mark failed, alert admin]
+  X --> M[Human retry or fix]
+  D[Hub crash] --> P[Compose restarts services]
+  P --> L[Postgres recovers via WAL]
+  L --> O[Open leases expire normally]
+  B[Disk loss] --> RS[Restore from latest backup]

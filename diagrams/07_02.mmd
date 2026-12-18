@@ -1,0 +1,19 @@
+stateDiagram-v2
+  [*] --> draft
+  draft --> processing: Analysis started
+  processing --> analysis_ready: Jobs finished
+  processing --> draft: Analysis cancelled
+  analysis_ready --> go_no_go_pending: Bid Desk requests decision
+  go_no_go_pending --> no_go: Manager decides no-go
+  go_no_go_pending --> in_preparation: Manager decides go
+  in_preparation --> final_review: Bid Desk completes items
+  final_review --> in_preparation: Manager returns
+  final_review --> ready_to_submit: Manager approves
+  ready_to_submit --> submitted: Bid Desk records submission
+  submitted --> won: Outcome recorded
+  submitted --> lost: Outcome recorded
+  no_go --> go_no_go_pending: Manager reopens
+  in_preparation --> withdrawn: Manager
+  ready_to_submit --> withdrawn: Manager
+  draft --> cancelled
+  analysis_ready --> cancelled

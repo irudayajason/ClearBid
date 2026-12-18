@@ -1,0 +1,11 @@
+flowchart LR
+  subgraph Mock[Team 1 development]
+    M[mock-worker] -->|fixtures| API1[API]
+  end
+  subgraph Real[Team 2 development]
+    CLI[tip-intel CLI] --> FX[Fixture PDFs] --> OUT[Golden JSON]
+  end
+  subgraph Int[Integration]
+    API2[API] <--> WR[Real worker]
+  end
+  C[contracts/] -.validates.-> M & OUT & API2 & WR

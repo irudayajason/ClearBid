@@ -1,0 +1,7 @@
+flowchart TB
+  subgraph Org[Partner organisation]
+    BD[Bid Desk] & PS[Pre-Sales] & FI[Finance] & MG[Manager] & AD[Admin] --> TIP[Tender Intelligence Platform]
+  end
+  OEM[OEM] -. email, outside system .-> BD
+  GeM[GeM and buyer portals] -. manual download and upload .-> BD
+  SMTP[Company SMTP, optional R2] -.-> TIP

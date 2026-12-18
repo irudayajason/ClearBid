@@ -1,0 +1,12 @@
+flowchart TD
+  A[Requirement] --> B{Numeric?}
+  B -- yes --> C[Parse product value, unit convert, compare]
+  B -- no --> D[LLM judge on retrieved passages]
+  C --> E{Value found?}
+  E -- no --> IE[insufficient_evidence]
+  E -- yes --> F[Pass or fail with quote]
+  D --> G[Verify quotes]
+  G -- fail --> IE
+  G -- pass --> H[Status with reasoning]
+  F & H --> R[Human review]
+  IE --> R

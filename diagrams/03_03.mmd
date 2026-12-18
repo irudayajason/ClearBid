@@ -1,0 +1,14 @@
+flowchart TB
+  subgraph LAN[Office LAN or VPN]
+    L1[User laptops: browser only]
+    subgraph HUB[Hub host: Docker Compose]
+      CADDY[Caddy TLS] --> WEBS[Static web] & APIS[API]
+      APIS --> PG[(PostgreSQL 18 + pgvector)]
+      APIS --> FS[(File store volume)]
+      BK[Backup job] --> PG & FS
+    end
+    W1[Worker on GPU laptop]
+    W2[Optional worker on hub, CPU]
+  end
+  L1 -->|HTTPS| CADDY
+  W1 -->|HTTPS outbound, bearer token| CADDY

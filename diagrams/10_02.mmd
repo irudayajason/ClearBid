@@ -1,0 +1,19 @@
+flowchart TD
+  HW[T-001 Hardware inventory] --> E3[T-203 E-03 model benchmark]
+  DS[T-005 Ground truth labels] --> E1[T-103 E-01 parser benchmark]
+  DS --> E4[T-204 E-04 extraction benchmark]
+  CT[T-004 Contracts v1] --> MK[T-305 Mock worker]
+  CT --> WK[T-104 Worker runtime]
+  E1 --> CDR[T-105 CDR normaliser]
+  E3 --> E4
+  MK --> UI[T-401 Review UI]
+  WK --> SL[M1 slice]
+  CDR --> EX[T-205 Extractors]
+  EX --> SL
+  UI --> SL
+  SL --> AN[T-206 Full extraction]
+  AN --> RE[T-207 Reconcile]
+  RE --> GN[T-406 Go/no-go]
+  AN --> CM[T-209 Compliance]
+  RT[T-208 Retrieval] --> CM
+  CM --> XP[T-314 Export]

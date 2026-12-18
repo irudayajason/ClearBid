@@ -1,0 +1,9 @@
+flowchart LR
+  U[Users on laptops<br/>browser] --> H
+  subgraph H[Hub: one always-on machine]
+    W[Web app] --> A[API modular monolith]
+    A --> D[(PostgreSQL + pgvector)]
+    A --> F[(Document store)]
+  end
+  G[AI worker<br/>GPU laptop or hub] -->|pulls jobs over HTTPS| A
+  G --> L[Local LLM runtime]

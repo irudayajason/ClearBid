@@ -1,0 +1,12 @@
+flowchart TB
+  P[PDF, DOCX, XLSX] --> S[Immutable file store]
+  S --> C[CDR JSON]
+  C --> R[Requirements]
+  R --> X[Conflicts]
+  R --> M[Compliance results]
+  V[Company and product evidence] --> M
+  R & M --> H[Human review]
+  H --> FB[Feedback]
+  FB --> E[Eval dataset]
+  E --> PK[Next intelligence pack]
+  PK --> R

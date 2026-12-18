@@ -1,0 +1,9 @@
+flowchart TB
+  CDR --> SEG[Segmenter: section-aware overlapping windows]
+  SEG --> CLS[Pass 1: classify every window]
+  CLS --> EX[Pass 2: category extractors]
+  ST[Structured extractors] --> MERGE
+  EX --> VAL[Schema and quote validation]
+  VAL --> MERGE[Dedupe, consolidate]
+  MERGE --> REC[Reconcile across documents]
+  REC --> OUT[Requirements, conflicts, coverage]

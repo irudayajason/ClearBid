@@ -1,0 +1,17 @@
+flowchart LR
+  subgraph T1[Team 1: Platform]
+    WEB[apps/web]
+    subgraph API[apps/api modular monolith]
+      ID[identity]; TN[tenders]; DOC[documents]; JOB[jobs]; RV[review]; WF[workflow]; CO[company]; PR[products]; EX[exports]; AU[audit]; PK[packs registry]
+    end
+  end
+  subgraph T2[Team 2: Intelligence]
+    WK[intelligence/worker]
+    DI[docintel: parse, ocr, tables, structured]
+    AI[aiengine: extract, reconcile, rules, retrieval, compliance, evidence, packs]
+    EV[eval harness]
+  end
+  WEB --> API
+  WK -->|contract: worker API| JOB
+  WK --> DI --> AI
+  EV --> DI & AI

@@ -1,0 +1,19 @@
+sequenceDiagram
+  actor U as Bid Desk
+  participant A as API
+  participant D as DB
+  participant W as Worker
+  U->>A: Upload package
+  A->>D: Store versions, queue parse jobs (one transaction)
+  W->>A: Lease job
+  A-->>W: Job + lease
+  W->>A: Download document
+  loop every stage
+    W->>A: Heartbeat, checkpoint
+  end
+  W->>A: Submit result (idempotent)
+  A->>A: Validate against schema
+  A->>D: Commit result, audit, next job
+  U->>A: View requirements
+  U->>A: Approve or correct
+  A->>D: Update, feedback, audit (one transaction)
