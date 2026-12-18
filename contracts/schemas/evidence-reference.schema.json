@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tender-platform.local/contracts/v1/evidence-reference.schema.json",
+  "title": "evidence-reference",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_version_id",
+    "page",
+    "quote",
+    "verification"
+  ],
+  "properties": {
+    "document_version_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "page": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "bbox": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "x0, y0, x1, y1 in PDF points, origin top-left"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "block_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "table_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "row": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "quote": {
+      "type": "string",
+      "minLength": 1
+    },
+    "verification": {
+      "type": "string",
+      "enum": [
+        "verbatim",
+        "normalized",
+        "ocr_fuzzy",
+        "human",
+        "unverified"
+      ]
+    },
+    "source_url": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uri"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

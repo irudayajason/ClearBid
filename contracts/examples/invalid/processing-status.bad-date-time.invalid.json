@@ -1,0 +1,9 @@
+{
+  "job_id": "55555555-5555-4555-8555-555555555555",
+  "state": "running",
+  "stage": "table_merge",
+  "progress": 0.4,
+  "message": null,
+  "worker_id": "darshan-laptop",
+  "updated_at": "yesterday at noon"
+}

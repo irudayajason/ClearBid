@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tender-platform.local/contracts/v1/conflict-record.schema.json",
+  "title": "conflict-record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "conflict_id",
+    "tender_id",
+    "attribute",
+    "severity",
+    "values",
+    "status"
+  ],
+  "properties": {
+    "conflict_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tender_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "attribute": {
+      "type": "string",
+      "minLength": 1
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "critical",
+        "major",
+        "minor"
+      ]
+    },
+    "values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "value",
+          "source"
+        ],
+        "properties": {
+          "value": {},
+          "source": {
+            "$ref": "evidence-reference.schema.json"
+          }
+        }
+      },
+      "minItems": 2
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "resolved",
+        "raised_prebid"
+      ]
+    },
+    "resolution": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

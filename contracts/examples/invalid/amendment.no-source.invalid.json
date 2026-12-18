@@ -1,0 +1,27 @@
+{
+  "amendment_id": "dddddddd-dddd-4ddd-8ddd-dddddddddddd",
+  "tender_id": "22222222-2222-4222-8222-222222222222",
+  "document_version_id": "33333333-3333-4333-8333-333333333333",
+  "serial": "4",
+  "kind": "clause_change",
+  "refers_to": {
+    "page": 77,
+    "clause": "4.2"
+  },
+  "existing_text": "average annual turnover of Rs. 12 Crore (MSE / Start-ups - Rs. 7.50 Crores)",
+  "amended_text": "average annual turnover of Rs. 10 Crore (MSE / Start-ups - Rs. 6 Crores)",
+  "normalized": null,
+  "sources": [],
+  "confidence": 0.9,
+  "run_id": "44444444-4444-4444-8444-444444444444",
+  "status": "open",
+  "note": null,
+  "row_version": 1,
+  "affected": [
+    {
+      "requirement_id": "66666666-6666-4666-8666-666666666666",
+      "basis": "text",
+      "score": 0.93
+    }
+  ]
+}

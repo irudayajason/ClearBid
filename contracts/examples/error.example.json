@@ -1,0 +1,10 @@
+{
+  "type": "https://tender-platform.local/errors/conflict-state",
+  "title": "Critical conflict open",
+  "status": 409,
+  "code": "E_CONFLICT_STATE",
+  "detail": "Resolve turnover.mse first",
+  "trace_id": "abc",
+  "retryable": false,
+  "errors": []
+}

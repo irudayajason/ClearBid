@@ -1,0 +1,39 @@
+{
+  "document_version_id": "33333333-3333-4333-8333-333333333331",
+  "tender_id": "22222222-2222-4222-8222-222222222222",
+  "pages_total": 6,
+  "pages_read": 6,
+  "detected_type": "bid_document",
+  "type_basis": "rules",
+  "type_reason": "GeM bid layout: 'Bid Number' and 'Bid End Date/Time' on page 1",
+  "facts": [
+    {
+      "field": "reference",
+      "label": "Bid Number",
+      "value": "GEM/2026/B/7721392",
+      "normalized": null,
+      "page": 1,
+      "quote": "Bid Number: GEM/2026/B/7721392"
+    },
+    {
+      "field": "submission_at",
+      "label": "Bid End Date/Time",
+      "value": "20-07-2026 15:00:00",
+      "normalized": "2026-07-20T15:00:00",
+      "page": 1,
+      "quote": "Bid End Date/Time 20-07-2026 15:00:00"
+    }
+  ],
+  "ai_summary": {
+    "text": "GeM bid by Bank of Baroda for an enterprise data privacy governance platform, with turnover and experience criteria.",
+    "key_points": [
+      "Average turnover of Rs. 12 Crore (MSE Rs. 7.50 Crore)",
+      "Pre-bid meeting before submission"
+    ],
+    "provider": "sarvam",
+    "model": "sarvam-105b",
+    "generated_at": "2026-07-01T10:00:00Z"
+  },
+  "ai_note": null,
+  "run_id": "44444444-4444-4444-8444-444444444444"
+}

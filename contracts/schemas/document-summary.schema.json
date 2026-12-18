@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tender-platform.local/contracts/v1/document-summary.schema.json",
+  "title": "document-summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "document_version_id",
+    "pages_total",
+    "pages_read",
+    "type_basis",
+    "facts",
+    "ai_summary",
+    "run_id"
+  ],
+  "properties": {
+    "document_version_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tender_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "pages_total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "pages_read": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "detected_type": {
+      "anyOf": [
+        {
+          "type": "string",
+          "enum": [
+            "bid_document",
+            "rfp",
+            "annexure",
+            "prebid_reply",
+            "corrigendum",
+            "commercial_template",
+            "product_document",
+            "company_document",
+            "oem_confirmation",
+            "other"
+          ]
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "type_basis": {
+      "type": "string",
+      "enum": [
+        "rules",
+        "model",
+        "none"
+      ]
+    },
+    "type_reason": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 300
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "field",
+          "label",
+          "value",
+          "page",
+          "quote"
+        ],
+        "properties": {
+          "field": {
+            "type": "string",
+            "enum": [
+              "reference",
+              "buyer",
+              "title",
+              "submission_at",
+              "opening_at",
+              "prebid_at",
+              "emd_amount",
+              "estimated_value",
+              "contract_period",
+              "quantity",
+              "item_category"
+            ]
+          },
+          "label": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "type": "string",
+            "minLength": 1
+          },
+          "normalized": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "ai_summary": {
+      "anyOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "text",
+            "key_points",
+            "provider",
+            "model",
+            "generated_at"
+          ],
+          "properties": {
+            "text": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1500
+            },
+            "key_points": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "maxLength": 300
+              },
+              "maxItems": 6
+            },
+            "provider": {
+              "type": "string",
+              "minLength": 1
+            },
+            "model": {
+              "type": "string",
+              "minLength": 1
+            },
+            "generated_at": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "ai_note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 300
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    }
+  }
+}

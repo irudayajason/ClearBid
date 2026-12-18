@@ -1,0 +1,1977 @@
+openapi: 3.1.0
+info:
+  title: Tender Intelligence Platform API
+  version: 1.17.1
+  description: >
+    Hub API. Status: Proposed, pending Gate 4. Sessions use an HttpOnly cookie; workers use a bearer token.
+    Errors are RFC 9457 problem documents (error.schema.json). Lists use cursor pagination.
+servers:
+  - url: /api/v1
+security:
+  - session: []
+tags:
+  - {name: identity}
+  - {name: tenders}
+  - {name: documents}
+  - {name: requirements}
+  - {name: compliance}
+  - {name: workflow}
+  - {name: company}
+  - {name: exports}
+  - {name: worker}
+paths:
+  /auth/login:
+    post:
+      tags: [identity]
+      operationId: login
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [email, password], properties: {email: {type: string}, password: {type: string}}}
+      responses:
+        '204': {description: Session cookie set}
+        '200':
+          description: >
+            Added in 1.14.0 (D-017). Password accepted but a second step is needed. next = otp - a code was sent to the
+            account's verified mobile (no cookie yet); next = enroll - a session limited to adding a mobile number.
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/LoginStep'}
+        '401': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/Problem'}
+        '502': {$ref: '#/components/responses/Problem'}
+  /auth/options:
+    get:
+      tags: [identity]
+      operationId: authOptions
+      security: []
+      description: Added in 1.14.0 (D-017). What the sign-in screen offers.
+      responses:
+        '200':
+          description: Options
+          content:
+            application/json:
+              schema:
+                type: object
+                properties: {signup: {type: boolean}, google: {type: boolean}, two_step_required: {type: boolean}, sms_provider: {type: string}, sms_dev: {type: boolean},
+                  otp_channel: {type: string, enum: [sms, email], description: Added in 1.16.0 (D-019). Where one-time codes go.},
+                  code_fixed: {type: boolean, description: Added in 1.16.0. The code is a fixed one the person knows; nothing is sent.},
+                  password_reset: {type: boolean, description: Added in 1.16.0. A forgotten password can be reset with an emailed code.}}
+  /auth/signup:
+    post:
+      tags: [identity]
+      operationId: signup
+      security: []
+      description: >
+        Added in 1.14.0 (D-017). Creates an account in the deployment's organisation (the first one becomes administrator and
+        manager, later ones viewer) and sends a code to the mobile number. Since 1.16.0 (D-019), when codes go by email
+        the phone is optional and the code goes to the email address; entering it verifies the address.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [display_name, email, password]
+              properties: {display_name: {type: string}, email: {type: string}, password: {type: string, minLength: 12}, phone: {type: string}}
+      responses:
+        '201': {description: Code sent, content: {application/json: {schema: {$ref: '#/components/schemas/LoginStep'}}}}
+        '403': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /auth/otp/verify:
+    post:
+      tags: [identity]
+      operationId: verifyOtp
+      security: []
+      description: Added in 1.14.0 (D-017). Six digits, valid 5 minutes, 5 tries. Completes sign-in or turns two-step on.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [challenge_id, code], properties: {challenge_id: {type: string}, code: {type: string}}}
+      responses:
+        '204': {description: Session cookie set (or the current session marked as having passed two-step)}
+        '401': {$ref: '#/components/responses/Problem'}
+        '410': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/Problem'}
+  /auth/otp/resend:
+    post:
+      tags: [identity]
+      operationId: resendOtp
+      security: []
+      description: Added in 1.14.0 (D-017). A new code for the same challenge, 30 seconds apart, 5 at most.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [challenge_id], properties: {challenge_id: {type: string}}}
+      responses:
+        '200': {description: Code sent, content: {application/json: {schema: {$ref: '#/components/schemas/LoginStep'}}}}
+        '410': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/Problem'}
+  /auth/password/forgot:
+    post:
+      tags: [identity]
+      operationId: forgotPassword
+      security: []
+      description: >
+        Added in 1.16.0 (D-019). Only when codes go by email. Emails a code to choose a new password. The answer has the
+        same shape whether or not the address has an account; at most 3 codes an hour are sent per account.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [email], properties: {email: {type: string}}}
+      responses:
+        '200': {description: Code sent if the account exists, content: {application/json: {schema: {$ref: '#/components/schemas/LoginStep'}}}}
+        '404': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '502': {$ref: '#/components/responses/Problem'}
+  /auth/password/reset:
+    post:
+      tags: [identity]
+      operationId: resetPassword
+      security: []
+      description: Added in 1.16.0 (D-019). The emailed code and a new password. Every session of the account ends; no session is started.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [challenge_id, code, password]
+              properties: {challenge_id: {type: string}, code: {type: string}, password: {type: string, minLength: 12}}
+      responses:
+        '204': {description: Password changed}
+        '401': {$ref: '#/components/responses/Problem'}
+        '410': {$ref: '#/components/responses/Problem'}
+        '429': {$ref: '#/components/responses/Problem'}
+  /account/email/verify:
+    post:
+      tags: [identity]
+      operationId: verifyEmail
+      description: Added in 1.16.0 (D-019). A signed-in person confirms their email address; a code is sent to it.
+      responses:
+        '200': {description: Code sent, content: {application/json: {schema: {$ref: '#/components/schemas/LoginStep'}}}}
+        '502': {$ref: '#/components/responses/Problem'}
+  /account/phone:
+    post:
+      tags: [identity]
+      operationId: addPhone
+      description: Added in 1.14.0 (D-017). A signed-in person adds or changes their mobile number; a code confirms it.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [phone], properties: {phone: {type: string}}}
+      responses:
+        '200': {description: Code sent, content: {application/json: {schema: {$ref: '#/components/schemas/LoginStep'}}}}
+        '422': {$ref: '#/components/responses/Problem'}
+  /auth/google/start:
+    get:
+      tags: [identity]
+      operationId: googleStart
+      security: []
+      description: Added in 1.14.0 (D-017). Redirect to Google (OpenID Connect, authorization code). 404 when not configured.
+      responses:
+        '302': {description: To Google}
+        '404': {$ref: '#/components/responses/Problem'}
+  /auth/google/callback:
+    get:
+      tags: [identity]
+      operationId: googleCallback
+      security: []
+      description: >
+        Added in 1.14.0 (D-017). Checks state, nonce, issuer, audience, expiry and a verified email, then signs in (or signs up)
+        and redirects to the portal; with a verified mobile the portal gets ?otp=<challenge> instead of a session.
+      responses:
+        '302': {description: Back to the portal}
+  /ai-settings:
+    get:
+      tags: [identity]
+      operationId: getAiSettings
+      description: Added in 1.14.0 (D-016). Permission ai.configure. The key is never returned, only key_set and key_hint.
+      responses:
+        '200': {description: Settings, content: {application/json: {schema: {$ref: '#/components/schemas/AiSettings'}}}}
+        '403': {$ref: '#/components/responses/Problem'}
+    put:
+      tags: [identity]
+      operationId: putAiSettings
+      description: >
+        Added in 1.14.0 (D-016). An empty api_key keeps the stored key; clear_key removes it. Remote providers need https.
+        Audited without the key.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [provider, model]
+              properties:
+                provider: {type: string, enum: [ollama, sarvam, groq, gemini, openai_compatible]}
+                model: {type: string}
+                base_url: {type: [string, 'null']}
+                api_key: {type: [string, 'null'], writeOnly: true}
+                clear_key: {type: boolean}
+                use_for_extraction: {type: boolean}
+                use_for_summaries: {type: boolean}
+                use_for_compliance: {type: boolean}
+                parallel: {type: integer, minimum: 1, maximum: 16}
+      responses:
+        '200': {description: Saved, content: {application/json: {schema: {$ref: '#/components/schemas/AiSettings'}}}}
+        '403': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /ai-settings/test:
+    post:
+      tags: [identity]
+      operationId: testAiSettings
+      description: Added in 1.14.0 (D-016). One small request to the provider with the stored settings.
+      responses:
+        '200':
+          description: Result
+          content:
+            application/json:
+              schema: {type: object, properties: {ok: {type: boolean}, provider: {type: string}, model: {type: string}, latency_ms: {type: integer}, detail: {type: string}}}
+  /tenders/{tender_id}/document-summaries:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [documents]
+      operationId: listDocumentSummaries
+      description: Added in 1.14.0 (D-016). Per document version, its type and where it came from, and the fast-lane summary when ready.
+      responses:
+        '200':
+          description: Summaries
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    document_version_id: {type: string, format: uuid}
+                    doc_type: {type: string}
+                    type_source: {type: string, enum: [user, detected, pending]}
+                    summary: {anyOf: [{$ref: 'schemas/document-summary.schema.json'}, {type: 'null'}]}
+  /document-versions/{id}/type:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [documents]
+      operationId: markDocumentType
+      description: Added in 1.14.0 (D-016). "Mark as". A type set by a person is never changed by code.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [doc_type], properties: {doc_type: {type: string}}}
+      responses:
+        '200': {description: Changed}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /auth/logout:
+    post:
+      tags: [identity]
+      operationId: logout
+      responses:
+        '204': {description: Session ended}
+  /users/me:
+    get:
+      tags: [identity]
+      operationId: getMe
+      responses:
+        '200':
+          description: Current user with permissions
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/User'}
+  /tenders:
+    get:
+      tags: [tenders]
+      operationId: listTenders
+      parameters:
+        - {$ref: '#/components/parameters/Cursor'}
+        - {$ref: '#/components/parameters/Limit'}
+        - {name: state, in: query, schema: {type: string}}
+        - {name: include_archived, in: query, schema: {type: boolean, default: false}, description: 'Added in 1.6.0 (D-006). Archived tenders are hidden unless true.'}
+      responses:
+        '200':
+          description: Page of tenders
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: {type: array, items: {$ref: 'schemas/tender.schema.json'}}
+                  next_cursor: {type: [string, 'null']}
+    post:
+      tags: [tenders]
+      operationId: createTender
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [title], properties: {title: {type: string}, reference: {type: string}, portal: {type: string}}}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: 'schemas/tender.schema.json'}
+  /tenders/{tender_id}:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [tenders]
+      operationId: getTender
+      responses:
+        '200':
+          description: Tender
+          content:
+            application/json:
+              schema: {$ref: 'schemas/tender.schema.json'}
+        '404': {$ref: '#/components/responses/Problem'}
+    delete:
+      tags: [tenders]
+      operationId: deleteTender
+      description: >
+        Added in 1.15.0 (D-018). Permission tender.delete (manager, administrator). Removes the tender, its files and everything
+        made from them, including rows that are otherwise immutable, through the delete_tender database function. The audit log
+        keeps a tender.delete event with the title, reference, state and counts. confirm_title must equal the tender title,
+        ignoring case and extra spaces. Company library documents stay.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [confirm_title], properties: {confirm_title: {type: string, maxLength: 500}}}
+      responses:
+        '200':
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleted: {type: boolean}
+                  files_deleted: {type: integer}
+                  documents: {type: integer}
+                  requirements: {type: integer}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /tenders/{tender_id}/trust:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [tenders]
+      operationId: getTenderTrust
+      description: >
+        Added in 1.15.0 (D-018). What was verified by code and what still needs a person: every document read, every page read,
+        document types, quotes found on their page, AI double-check, review, changes and conflicts. Each check has a state
+        (ok, warn, stop, wait), a detail and an action. overall is the worst state; score is the share of checks that are ok.
+      responses:
+        '200':
+          description: Trust report
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [tender_id, overall, score, checks, documents, requirements]
+                properties:
+                  tender_id: {type: string, format: uuid}
+                  overall: {type: string, enum: [ok, warn, stop, wait]}
+                  score: {type: integer, minimum: 0, maximum: 100}
+                  checks:
+                    type: array
+                    items:
+                      type: object
+                      required: [key, label, state, detail]
+                      properties:
+                        key: {type: string}
+                        label: {type: string}
+                        state: {type: string, enum: [ok, warn, stop, wait]}
+                        detail: {type: string}
+                        action: {type: [string, 'null'], enum: [reread, review, ai, changes, conflicts, types, upload, null]}
+                  documents: {type: array, items: {type: object}}
+                  requirements: {type: object}
+                  checklist: {type: object}
+  /tenders/{tender_id}/search:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [documents]
+      operationId: searchTenderDocuments
+      description: >
+        Added in 1.15.0 (D-018). Full-text search over every page of the tender's current documents (indexed on demand).
+        Matched words are marked [[like this]] in the snippet. Falls back to any of the words when all of them match nothing.
+      parameters:
+        - {name: q, in: query, required: true, schema: {type: string, minLength: 2, maxLength: 300}}
+      responses:
+        '200':
+          description: Matches, best first
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  q: {type: string}
+                  hits:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        document_version_id: {type: string, format: uuid}
+                        filename: {type: string}
+                        doc_type: {type: string}
+                        page: {type: integer}
+                        bbox: {type: [array, 'null'], items: {type: number}}
+                        snippet: {type: string}
+                        rank: {type: number}
+  /tenders/{tender_id}/chat:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [documents]
+      operationId: listTenderQuestions
+      description: Added in 1.15.0 (D-018). Questions asked about this tender, oldest first, with their checked answers.
+      responses:
+        '200':
+          description: Questions and answers
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/ChatTurn'}}
+    post:
+      tags: [documents]
+      operationId: askTender
+      description: >
+        Added in 1.15.0 (D-018). Answers from passages of this tender's documents only, with the AI provider chosen under
+        Administration. A remote provider is used only when extraction or summaries are switched on. Every quote is checked
+        against its passage; quotes not found are dropped and counted. status is supported (at least one checked quote),
+        unsupported, not_found or no_answer. 409 when AI is not configured or not allowed; 502 E_AI_UNAVAILABLE when the call fails.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [question], properties: {question: {type: string, minLength: 2, maxLength: 2000}}}
+      responses:
+        '201':
+          description: The answer
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/ChatTurn'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '502': {$ref: '#/components/responses/Problem'}
+  /tenders/{tender_id}/library:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [company]
+      operationId: listTenderLibrary
+      description: Added in 1.15.0 (D-018). Company documents gathered for this tender, with category, folder and expiry date.
+      responses:
+        '200':
+          description: Linked documents
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    document_version_id: {type: string, format: uuid}
+                    document_id: {type: string, format: uuid}
+                    filename: {type: string}
+                    category: {type: string}
+                    folder: {type: [string, 'null']}
+                    valid_to: {type: [string, 'null'], format: date}
+                    linked_at: {type: string, format: date-time}
+                    read_status: {type: string, enum: [ready, reading, failed, not_searchable]}
+    post:
+      tags: [company]
+      operationId: linkTenderLibrary
+      description: Added in 1.15.0 (D-018). Gather (linked true) or take off (linked false) company documents for this tender. Permission company.manage.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [document_version_ids, linked]
+              properties:
+                document_version_ids: {type: array, items: {type: string, format: uuid}, maxItems: 500}
+                linked: {type: boolean}
+      responses:
+        '200':
+          description: Rows changed
+          content:
+            application/json:
+              schema: {type: object, properties: {changed: {type: integer}}}
+  /search:
+    get:
+      tags: [tenders]
+      operationId: searchEverything
+      description: >
+        Added in 1.15.0 (D-018). One search box: tenders by title, reference or buyer; requirements and document passages by
+        full text; company documents by name, folder or category. Each group is capped.
+      parameters:
+        - {name: q, in: query, required: true, schema: {type: string, minLength: 2, maxLength: 300}}
+      responses:
+        '200':
+          description: Grouped matches
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  q: {type: string}
+                  tenders: {type: array, items: {type: object}}
+                  requirements: {type: array, items: {type: object}}
+                  passages: {type: array, items: {type: object}}
+                  company: {type: array, items: {type: object}}
+  /company/documents/{id}/category:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [company]
+      operationId: setLibraryCategory
+      description: >
+        Added in 1.15.0 (D-018). A person corrects the category (and optionally the expiry date) of a company document.
+        category_source becomes user, and automatic sorting no longer changes it. Permission company.manage.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [category]
+              properties:
+                category: {type: string, enum: [registration, certifications, financial, experience, oem, product, legal, people, other]}
+                valid_to: {type: [string, 'null'], format: date}
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: {type: object, properties: {category: {type: string}}}
+  /tenders/{tender_id}/archive:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    post:
+      tags: [tenders]
+      operationId: archiveTender
+      description: Added in 1.6.0 (D-006). Hide a tender from lists and the dashboard, or show it again. Nothing is deleted; audited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [archived], properties: {archived: {type: boolean}}}
+      responses:
+        '200':
+          description: The tender
+          content:
+            application/json:
+              schema: {$ref: 'schemas/tender.schema.json'}
+  /dashboard:
+    get:
+      tags: [tenders]
+      operationId: getDashboard
+      description: >
+        Added in 1.6.0 (D-006). One row per tender (archived hidden unless include_archived) with counts:
+        documents, parsed documents, requirements, reviewed, mandatory, rejection risks, found by the model,
+        requirements by category, open and critical conflicts, and whether a job is running.
+      parameters:
+        - {name: include_archived, in: query, schema: {type: boolean, default: false}}
+      responses:
+        '200':
+          description: Portfolio summary
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [tender, documents, parsed, processing, requirements, reviewed, mandatory, disqualifying, by_model, by_category, conflicts_open, conflicts_critical]
+                      properties:
+                        tender: {$ref: 'schemas/tender.schema.json'}
+                        documents: {type: integer}
+                        parsed: {type: integer}
+                        processing: {type: boolean}
+                        requirements: {type: integer}
+                        reviewed: {type: integer}
+                        mandatory: {type: integer}
+                        disqualifying: {type: integer}
+                        by_model: {type: integer}
+                        by_category: {type: object, additionalProperties: {type: integer}}
+                        conflicts_open: {type: integer}
+                        conflicts_critical: {type: integer}
+  /tenders/{tender_id}/transitions:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [workflow]
+      operationId: listTransitions
+      description: >
+        Added in 1.10.0 (D-011). The tender's state, the moves of Document 07 section 4 that can follow it, whether
+        this user may make each one and what blocks it, and the history of moves. Closed tenders are read_only.
+      responses:
+        '200':
+          description: Moves and history
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [state, row_version, allowed, history, read_only]
+                properties:
+                  state: {type: string}
+                  row_version: {type: integer}
+                  read_only: {type: boolean}
+                  allowed:
+                    type: array
+                    items:
+                      type: object
+                      required: [to_state, label, permitted, blocked_by]
+                      properties:
+                        to_state: {type: string}
+                        label: {type: string}
+                        permitted: {type: boolean}
+                        blocked_by: {type: array, items: {type: string}}
+                        needs_reason: {type: boolean}
+                        needs_portal_reference: {type: boolean}
+                        via: {type: string, enum: [decision]}
+                  history: {type: array, items: {type: object}}
+    post:
+      tags: [workflow]
+      operationId: transitionTender
+      description: >
+        Performs a state-machine transition from Doc 07 (1.10.0, D-011). Requires If-Match with the row version (428
+        without it, 409 when stale). Guards: a document read before asking for a decision; every checklist item done or
+        not applicable before final review; no unreviewed "may reject" item and no open critical conflict before
+        approval; a portal reference to record submission. go_no_go_pending moves only through POST /decision.
+      parameters:
+        - {name: If-Match, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [to_state]
+              properties:
+                to_state: {type: string}
+                reason: {type: string, maxLength: 2000}
+                portal_reference: {type: string, maxLength: 200}
+      responses:
+        '200':
+          description: New state
+          content:
+            application/json:
+              schema: {$ref: 'schemas/tender.schema.json'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '428': {$ref: '#/components/responses/Problem'}
+  /tenders/{tender_id}/documents:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [documents]
+      operationId: listDocuments
+      responses:
+        '200':
+          description: Document versions
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: 'schemas/document-metadata.schema.json'}}
+    post:
+      tags: [documents]
+      operationId: uploadDocument
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: {type: string, format: binary}
+                doc_type: {type: string}
+                supersedes_version_id: {type: string, format: uuid}
+      responses:
+        '201':
+          description: Stored; a parse job is queued
+          content:
+            application/json:
+              schema: {$ref: 'schemas/document-metadata.schema.json'}
+        '415': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /document-versions/{id}/content:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [documents]
+      operationId: getDocumentContent
+      responses:
+        '200':
+          description: Original bytes
+          content:
+            application/octet-stream:
+              schema: {type: string, format: binary}
+  /document-versions/{id}/canonical:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [documents]
+      operationId: getCanonicalDocument
+      responses:
+        '200':
+          description: CDR
+          content:
+            application/json:
+              schema: {$ref: 'schemas/canonical-document.schema.json'}
+  /document-versions/{id}/outline:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [documents]
+      operationId: getDocumentOutline
+      description: Added in 1.4.0 (D-004). Headings of the latest parse in reading order, with level (from the heading's numbering) and page.
+      responses:
+        '200':
+          description: Outline
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [title, level, page, block_id]
+                  properties:
+                    title: {type: string}
+                    level: {type: integer, minimum: 1}
+                    page: {type: integer, minimum: 1}
+                    block_id: {type: string}
+        '404': {$ref: '#/components/responses/Problem'}
+  /document-versions/{id}/coverage:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [documents]
+      operationId: getDocumentCoverage
+      description: Added in 1.1.0. Page coverage of the latest parse, including pages with no text layer (need OCR) and pages recovered by the coverage guard.
+      responses:
+        '200':
+          description: Coverage summary
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [document_version_id, pages_total, pages_ok, failed_pages, no_text_pages, fallback_pages]
+                properties:
+                  document_version_id: {type: string, format: uuid}
+                  parser: {type: object}
+                  pages_total: {type: integer}
+                  pages_ok: {type: integer}
+                  failed_pages: {type: array, items: {type: integer}}
+                  no_text_pages: {type: array, items: {type: integer}}
+                  fallback_pages: {type: array, items: {type: integer}}
+                  ocr_pages: {type: array, items: {type: integer}, description: 'Pages read with OCR from the page image (1.8.0, D-009)'}
+                  parsed_at: {type: string, format: date-time}
+        '404': {$ref: '#/components/responses/Problem'}
+  /tenders/{tender_id}/jobs:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [workflow]
+      operationId: listJobs
+      responses:
+        '200':
+          description: Job statuses
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: 'schemas/processing-status.schema.json'}}
+    post:
+      tags: [workflow]
+      operationId: startAnalysis
+      description: Queues analysis. An Idempotency-Key header makes retries safe.
+      parameters: [{$ref: '#/components/parameters/IdempotencyKey'}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [job_type], properties: {job_type: {type: string}, document_version_ids: {type: array, items: {type: string}}}}
+      responses:
+        '202':
+          description: Accepted
+          content:
+            application/json:
+              schema: {$ref: 'schemas/processing-job.schema.json'}
+  /tenders/{tender_id}/requirements:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [requirements]
+      operationId: listRequirements
+      parameters:
+        - {$ref: '#/components/parameters/Cursor'}
+        - {$ref: '#/components/parameters/Limit'}
+        - {name: category, in: query, schema: {type: string}}
+        - {name: review_status, in: query, schema: {type: string}}
+      responses:
+        '200':
+          description: Requirements
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items: {type: array, items: {$ref: 'schemas/extracted-requirement.schema.json'}}
+                  next_cursor: {type: [string, 'null']}
+  /tenders/{tender_id}/conflicts:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [requirements]
+      operationId: listConflicts
+      responses:
+        '200':
+          description: Conflicts
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: 'schemas/conflict-record.schema.json'}}
+  /tenders/{tender_id}/conflict-checks:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [requirements]
+      operationId: getConflictChecks
+      description: >
+        Added in 1.6.0 (D-006). What the latest document comparison (reconcile_requirements job) looked at: for each
+        fact, the GeM bid's value and how many statements elsewhere agreed or differed. Empty before the first check.
+      responses:
+        '200':
+          description: Checks
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [checks, checked_at]
+                properties:
+                  checks:
+                    type: array
+                    items:
+                      type: object
+                      required: [attribute, label, gem, found, agree, differ]
+                      properties:
+                        attribute: {type: string}
+                        label: {type: string}
+                        gem: {type: string}
+                        found: {type: integer}
+                        agree: {type: integer}
+                        differ: {type: integer}
+                  checked_at: {type: [string, 'null'], format: date-time}
+  /conflicts/{id}/resolve:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [requirements]
+      operationId: resolveConflict
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [resolution], properties: {resolution: {type: string, maxLength: 2000}, status: {type: string, enum: [open, resolved, raised_prebid], default: resolved}}}
+      responses:
+        '200':
+          description: Resolved
+          content:
+            application/json:
+              schema: {$ref: 'schemas/conflict-record.schema.json'}
+  /tenders/{tender_id}/checklist:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [requirements]
+      operationId: listChecklist
+      description: >
+        Added in 1.7.0 (D-007, FR-31). What the bid must contain, from the latest run on each document: bid documents,
+        eligibility proofs and money (EMD, ePBG), each with its verified source, status and owner.
+      responses:
+        '200':
+          description: Checklist items, in document order
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: 'schemas/checklist-item.schema.json'}}
+  /checklist-items/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [requirements]
+      operationId: updateChecklistItem
+      description: >
+        Added in 1.7.0 (D-007, FR-32). Sets status, owner or note; audited (checklist.update). Permission
+        checklist.update. row_version, when sent, must match the stored one (409 otherwise).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: {type: string, enum: [pending, in_progress, done, not_applicable]}
+                owner: {type: [string, 'null'], maxLength: 100}
+                note: {type: [string, 'null'], maxLength: 2000}
+                row_version: {type: integer, minimum: 1}
+      responses:
+        '200':
+          description: Updated item
+          content:
+            application/json:
+              schema: {$ref: 'schemas/checklist-item.schema.json'}
+  /tenders/{tender_id}/amendments:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [documents]
+      operationId: listAmendments
+      description: >
+        Added in 1.9.0 (D-010, FR-22). Amendments read from the tender's corrigenda and addenda, each with the
+        requirements it touches (same existing text, clause number or page). Nothing is applied automatically.
+      responses:
+        '200':
+          description: Amendments
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: 'schemas/amendment.schema.json'}}
+  /amendments/{id}/acknowledge:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [documents]
+      operationId: acknowledgeAmendment
+      description: >
+        Added in 1.9.0 (D-010). Marks an amendment read (or open again). With apply_date, a date_change amendment
+        moves the tender's date; the old and new dates are audited (tender.date_change). Permission requirement.review.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status: {type: string, enum: [open, acknowledged]}
+                note: {type: [string, 'null'], maxLength: 2000}
+                row_version: {type: integer, minimum: 1}
+                apply_date: {type: boolean}
+      responses:
+        '200':
+          description: Updated amendment
+          content:
+            application/json:
+              schema: {$ref: 'schemas/amendment.schema.json'}
+        '409': {$ref: '#/components/responses/Problem'}
+  /document-versions/{id}/changes:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [documents]
+      operationId: versionChanges
+      description: >
+        Added in 1.9.0 (D-010, FR-22). Requirements removed, added and changed in this version against the version it
+        supersedes (latest run of each). 404 for a first version.
+      responses:
+        '200':
+          description: Difference
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [old_version_id, new_version_id, unchanged, changed, added, removed, counts]
+                properties:
+                  old_version_id: {type: string, format: uuid}
+                  new_version_id: {type: string, format: uuid}
+                  unchanged: {type: integer}
+                  changed: {type: array, items: {type: object}}
+                  added: {type: array, items: {type: object}}
+                  removed: {type: array, items: {type: object}}
+                  counts: {type: object, additionalProperties: {type: integer}}
+        '404': {$ref: '#/components/responses/Problem'}
+  /tenders/{tender_id}/eligibility:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [workflow]
+      operationId: getEligibility
+      description: >
+        Added in 1.10.0 (D-011, FR-27). Each eligibility criterion compared by fixed rules with the company evidence
+        records: met, not_met, data_not_found or needs_review, with threshold, company value, records used and reason.
+      responses:
+        '200':
+          description: Assessment
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, counts, assessed_on]
+                properties:
+                  assessed_on: {type: string, format: date}
+                  counts: {type: object, additionalProperties: {type: integer}}
+                  items:
+                    type: array
+                    items:
+                      type: object
+                      required: [requirement_id, text, check, status, reason]
+                      properties:
+                        requirement_id: {type: string, format: uuid}
+                        text: {type: string}
+                        check: {type: string, enum: [turnover, net_worth, incorporation, certification, purchase_order, employee_count, other]}
+                        status: {type: string, enum: [met, not_met, data_not_found, needs_review]}
+                        threshold: {type: [string, 'null']}
+                        company_value: {type: [string, 'null']}
+                        evidence_ids: {type: array, items: {type: string}}
+                        reason: {type: string}
+                        mandatory: {type: boolean}
+                        disqualifying: {type: boolean}
+                        page: {type: [integer, 'null']}
+                        document_version_id: {type: [string, 'null']}
+  /tenders/{tender_id}/brief:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [workflow]
+      operationId: getBrief
+      description: >
+        Added in 1.10.0 (D-011, FR-28). Blockers (open critical conflicts, mandatory criteria not met, a passed
+        submission date), gaps (mandatory criteria with no data or needing a person, unread pages), eligibility,
+        conflicts, checklist, review and amendment progress, deadlines and past decisions. Counts and short labels only.
+      responses:
+        '200':
+          description: Brief
+          content:
+            application/json:
+              schema: {type: object, required: [tender, blockers, gaps, eligibility, decisions]}
+  /company/evidence/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [company]
+      operationId: updateCompanyEvidence
+      description: Added in 1.10.0 (D-011). Changes title, fact, validity, tags or is_active (retire). row_version required; 409 when stale. Audited.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [row_version]}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CompanyEvidence'}
+        '409': {$ref: '#/components/responses/Problem'}
+  /company/documents:
+    get:
+      tags: [company]
+      operationId: listLibraryDocuments
+      description: Added in 1.11.0 (D-012, FR-26). Company and product documents (no tender), with product_id, parsed and the number of indexed passages.
+      responses:
+        '200':
+          description: Library documents
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: 'schemas/document-metadata.schema.json'}}
+    post:
+      tags: [company]
+      operationId: uploadLibraryDocument
+      description: >
+        Added in 1.11.0 (D-012). Multipart file, doc_type (company_document or product_document) and optional
+        product_id. PDFs are read by the worker and indexed for search and compliance mapping. Permission company.manage.
+        1.15.0 (D-018): optional folder (the file's path inside an uploaded folder) and tender_id. The document is sorted into
+        a category by file name, folder and first pages; an expiry date is read from the text. With tender_id it is also
+        gathered for that tender. Uploading a file already in the library returns 200 with duplicate true.
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required: [file]
+              properties:
+                file: {type: string, format: binary}
+                doc_type: {type: string, enum: [company_document, product_document]}
+                product_id: {type: string, format: uuid}
+                folder: {type: string, maxLength: 1000}
+                tender_id: {type: string, format: uuid}
+      responses:
+        '201':
+          description: Stored
+          content:
+            application/json:
+              schema: {$ref: 'schemas/document-metadata.schema.json'}
+  /company/search:
+    get:
+      tags: [company]
+      operationId: searchLibrary
+      description: Added in 1.11.0 (D-012). Full-text search (websearch syntax) over indexed library passages; page and highlighted snippet.
+      parameters:
+        - {name: q, in: query, required: true, schema: {type: string, maxLength: 300}}
+      responses:
+        '200':
+          description: Matches, best first
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    document_version_id: {type: string, format: uuid}
+                    filename: {type: string}
+                    doc_type: {type: string}
+                    product_id: {type: [string, 'null']}
+                    page: {type: integer}
+                    snippet: {type: string}
+                    rank: {type: number}
+  /tenders/{tender_id}/compliance-runs:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    post:
+      tags: [compliance]
+      operationId: startComplianceMapping
+      description: >
+        Added in 1.11.0 (D-012, FR-14). For each current requirement in the chosen categories (default technical,
+        scope, bom) the hub retrieves up to four passages from the subject's indexed documents and queues
+        map_compliance with them in input.options. Company mapping uses linked company files when present.
+        409 when linked company files are not indexed or another mapping selection is already active.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [subject_type]
+              properties:
+                subject_type: {type: string, enum: [product, company]}
+                subject_id: {type: string, format: uuid}
+                categories: {type: array, items: {type: string}}
+                requirement_ids: {type: array, items: {type: string, format: uuid}}
+      responses:
+        '202':
+          description: Queued
+          content:
+            application/json:
+              schema: {$ref: 'schemas/processing-job.schema.json'}
+        '409': {$ref: '#/components/responses/Problem'}
+  /compliance-results/{id}/review:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [compliance]
+      operationId: reviewComplianceResult
+      description: >
+        Added in 1.11.0 (D-012, FR-16). approve, correct (status and/or remark; reason code required) or reject.
+        If-Match with the row version. A correction to compliant needs a verified quote. A feedback record is written.
+        Permission compliance.review.
+      parameters:
+        - {name: If-Match, in: header, required: true, schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [action]
+              properties:
+                action: {type: string, enum: [approve, correct, reject]}
+                status: {type: string, enum: [compliant, partially_compliant, non_compliant, insufficient_evidence, not_applicable]}
+                remark: {type: string, maxLength: 2000}
+                reason_code: {type: string}
+                comment: {type: string, maxLength: 2000}
+      responses:
+        '201': {description: Reviewed}
+        '409': {$ref: '#/components/responses/Problem'}
+        '428': {$ref: '#/components/responses/Problem'}
+  /compliance-results/oem:
+    post:
+      tags: [compliance]
+      operationId: oemConfirmation
+      description: >
+        Added in 1.11.0 (D-012, FR-37). request, confirm or clear OEM sign-off on several results of one tender.
+        confirm needs document_version_id of an oem_confirmation document in that tender (the saved email or letter).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [result_ids, action]
+              properties:
+                result_ids: {type: array, items: {type: string, format: uuid}, minItems: 1}
+                action: {type: string, enum: [request, confirm, clear]}
+                document_version_id: {type: string, format: uuid}
+                note: {type: string, maxLength: 2000}
+      responses:
+        '200': {description: Updated}
+  /tenders/{tender_id}/score-scenarios:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    post:
+      tags: [compliance]
+      operationId: scoreScenarios
+      description: >
+        Added in 1.11.0 (D-012, FR-29). QCBS S = (Clow/C) x X x 100 + (T/Thigh) x (1 - X) x 100, or L1, for assumed
+        marks and prices, plus the highest price at which `ours` ranks first. rule_requirement_id must be a scoring
+        rule a person approved or corrected (409 otherwise). Permission price.view.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [bidders, rule_requirement_id]
+              properties:
+                method: {type: string, enum: [qcbs, l1]}
+                commercial_weight: {type: number, exclusiveMinimum: 0, exclusiveMaximum: 1}
+                bidders:
+                  type: array
+                  items: {type: object, required: [name, technical, price], properties: {name: {type: string}, technical: {type: number}, price: {type: number}}}
+                rule_requirement_id: {type: string, format: uuid}
+                ours: {type: string}
+      responses:
+        '200': {description: Scores, ranks and price to win}
+        '409': {$ref: '#/components/responses/Problem'}
+  /reviews:
+    post:
+      tags: [requirements]
+      operationId: submitReview
+      description: >
+        Approve, correct or reject one item (1.2.0, decision D-002). The request carries only the reviewer's decision;
+        reviewer, organisation, run and time come from the session and the item. Machine output is never changed: a
+        correction is stored beside it. The change, an audit event and a feedback record commit in one transaction.
+        add_missing is reserved for P4.
+      parameters:
+        - {name: If-Match, in: header, required: true, description: "The item's row_version from GET /tenders/{tender_id}/reviews", schema: {type: string}}
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [target_id, action]
+              properties:
+                target_type: {type: string, enum: [requirement, compliance_result, table, conflict], default: requirement}
+                target_id: {type: string, format: uuid}
+                action: {type: string, enum: [approve, correct, reject, add_missing]}
+                after: {type: [object, 'null'], description: "Required for correct; must contain value"}
+                reason_code: {type: string, enum: [none, wrong_value, wrong_category, missed_item, false_item, bad_evidence, parse_error, ocr_error, other], default: none}
+                comment: {type: [string, 'null'], maxLength: 2000}
+                share_scope: {type: string, enum: [organization, de_identified_global], default: organization}
+      responses:
+        '201':
+          description: Stored; ETag carries the new row version
+          content:
+            application/json:
+              schema: {$ref: 'schemas/feedback-correction.schema.json'}
+        '403': {$ref: '#/components/responses/Problem'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+        '428': {$ref: '#/components/responses/Problem'}
+  /tenders/{tender_id}/reviews:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [requirements]
+      operationId: listReviewState
+      description: Added in 1.2.0 (D-002). Hub-side review state of each current item, including row_version for If-Match.
+      responses:
+        '200':
+          description: Review state per item
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  required: [requirement_id, review_status, row_version, needs_review]
+                  properties:
+                    requirement_id: {type: string, format: uuid}
+                    review_status: {type: string, enum: [pending, approved, corrected, rejected]}
+                    reviewed_value: {type: [object, 'null']}
+                    reviewed_by: {type: [string, 'null'], format: uuid}
+                    reviewed_by_name: {type: [string, 'null']}
+                    reviewed_at: {type: [string, 'null'], format: date-time}
+                    row_version: {type: integer}
+                    needs_review: {type: boolean}
+  /requirements/{id}/history:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [requirements]
+      operationId: getReviewHistory
+      description: Added in 1.2.0 (D-002). Every review of one item, oldest first, with reviewer names.
+      responses:
+        '200':
+          description: Feedback records
+          content:
+            application/json:
+              schema:
+                type: array
+                items: {$ref: 'schemas/feedback-correction.schema.json'}
+  /tenders/{tender_id}/compliance-results:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    get:
+      tags: [compliance]
+      operationId: listComplianceResults
+      responses:
+        '200':
+          description: Results
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: 'schemas/compliance-result.schema.json'}}
+  /tenders/{tender_id}/decision:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    post:
+      tags: [workflow]
+      operationId: recordGoNoGo
+      description: >
+        Records the human decision (1.10.0, D-011). Permission decision.record. The tender must be go_no_go_pending.
+        A go is refused while a critical conflict is open, and while a mandatory criterion is not met or unknown unless
+        override_reason (10 characters or more) is given. The brief is stored as the decision's snapshot; decisions are
+        append-only.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [decision, rationale]
+              properties:
+                decision: {type: string, enum: [go, no_go]}
+                rationale: {type: string, minLength: 1, maxLength: 4000}
+                override_reason: {type: [string, 'null'], maxLength: 2000}
+      responses:
+        '201':
+          description: Recorded
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [decision_id, decision, decided_at, tender]
+                properties:
+                  decision_id: {type: string, format: uuid}
+                  decision: {type: string, enum: [go, no_go]}
+                  decided_at: {type: string, format: date-time}
+                  tender: {$ref: 'schemas/tender.schema.json'}
+        '409': {$ref: '#/components/responses/Problem'}
+  /tasks:
+    get:
+      tags: [workflow]
+      operationId: listTasks
+      description: Implemented in 1.12.0 (D-013, FR-20). Filters tender_id, assignee (a user id or "me"), state, overdue.
+      parameters:
+        - {name: tender_id, in: query, schema: {type: string, format: uuid}}
+        - {name: assignee, in: query, schema: {type: string}}
+        - {name: state, in: query, schema: {type: string}}
+        - {name: overdue, in: query, schema: {type: boolean}}
+      responses:
+        '200':
+          description: Tasks
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Task'}}
+    post:
+      tags: [workflow]
+      operationId: createTasks
+      description: >
+        Implemented in 1.12.0 (D-013, FR-20): one task per item (requirement, checklist item, compliance result or
+        document of the tender) for one active assignee with one due date, in one action. Permission task.assign.
+        Replaces the earlier proposal of a list of Task objects (never implemented).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tender_id, assignee_id]
+              properties:
+                tender_id: {type: string, format: uuid}
+                assignee_id: {type: string, format: uuid}
+                due_at: {type: [string, 'null'], format: date-time}
+                items:
+                  type: array
+                  items: {type: object, required: [type, id], properties: {type: {type: string, enum: [requirement, checklist_item, compliance_result, document]}, id: {type: string, format: uuid}}}
+                title: {type: string}
+                note: {type: string}
+      responses:
+        '201':
+          description: Created tasks
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/Task'}}
+  /tasks/{id}/transitions:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [workflow]
+      operationId: transitionTask
+      description: >
+        Implemented in 1.12.0 (D-013, Document 07 section 6). The assignee starts, submits and reworks; a reviewer
+        (task.assign or the task's creator) approves, sends back, reopens or cancels, with a comment for the last three.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [to_state], properties: {to_state: {type: string}, comment: {type: string}, row_version: {type: integer}}}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/Task'}
+        '409': {$ref: '#/components/responses/Problem'}
+  /company/evidence:
+    get:
+      tags: [company]
+      operationId: listCompanyEvidence
+      description: >
+        Added in 1.10.0 (D-011, FR-26). Company evidence records: a fact (amount, period, date, count) with its
+        validity. Filters kind and q (title, fact, tags); include_inactive shows retired records.
+      parameters:
+        - {name: kind, in: query, schema: {type: string}}
+        - {name: q, in: query, schema: {type: string}}
+        - {name: include_inactive, in: query, schema: {type: boolean}}
+      responses:
+        '200':
+          description: Company evidence records
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/CompanyEvidence'}}
+    post:
+      tags: [company]
+      operationId: createCompanyEvidence
+      description: Permission company.manage. turnover and net_worth need fact.amount (rupees) and fact.period; incorporation needs fact.date; purchase_order needs fact.amount and fact.date; employee_count needs fact.count.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/CompanyEvidence'}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/CompanyEvidence'}
+  /products:
+    get:
+      tags: [company]
+      operationId: listProducts
+      description: Active products with the number of documents attached (1.11.0, D-012).
+      responses:
+        '200': {description: Products}
+    post:
+      tags: [company]
+      operationId: createProduct
+      description: Added in 1.11.0 (D-012). name, oem, model, category, notes. 409 for the same name and model. Permission company.manage.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name: {type: string, maxLength: 200}
+                oem: {type: [string, 'null'], maxLength: 200}
+                model: {type: [string, 'null'], maxLength: 200}
+                category: {type: [string, 'null'], maxLength: 100}
+                notes: {type: [string, 'null'], maxLength: 2000}
+      responses:
+        '201': {description: Created}
+        '409': {$ref: '#/components/responses/Problem'}
+  /tenders/{tender_id}/exports/{kind}:
+    parameters:
+      - {$ref: '#/components/parameters/TenderId'}
+      - {name: kind, in: path, required: true, schema: {type: string, enum: [compliance_xlsx, compliance_docx, json_bundle]}}
+      - {name: only_reviewed, in: query, schema: {type: boolean}}
+    post:
+      tags: [exports]
+      operationId: createExport
+      description: >
+        Implemented in 1.11.0 (D-012, FR-30, FR-40). The compliance sheet in tender order (response, remark, evidence
+        file and page); unreviewed rows are marked DRAFT or left out with only_reviewed. X-Export-Warnings counts
+        banned phrases such as "as given in brochure" and drafts; the warnings are also in the file. json_bundle holds
+        the tender's contract objects, validated against the schemas. Audited (export.create). Permission export.create.
+      responses:
+        '200':
+          description: File
+          headers:
+            X-Export-Warnings: {schema: {type: integer}}
+            X-Export-Rows: {schema: {type: integer}}
+          content:
+            application/octet-stream:
+              schema: {type: string, format: binary}
+  /worker/jobs/lease:
+    post:
+      tags: [worker]
+      operationId: leaseJob
+      security: [{worker: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [worker_id, capabilities], properties: {worker_id: {type: string}, capabilities: {type: array, items: {type: string}}}}
+      responses:
+        '200':
+          description: Job leased
+          content:
+            application/json:
+              schema: {$ref: 'schemas/processing-job.schema.json'}
+        '204': {description: No work}
+  /worker/jobs/{id}/heartbeat:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [worker]
+      operationId: heartbeatJob
+      security: [{worker: []}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: 'schemas/processing-status.schema.json'}
+      responses:
+        '204': {description: Lease extended}
+        '410': {$ref: '#/components/responses/Problem'}
+  /worker/jobs/{id}/checkpoint:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    put:
+      tags: [worker]
+      operationId: saveCheckpoint
+      security: [{worker: []}]
+      description: >-
+        A checkpoint replaces the previous value. For map_compliance, a payload with
+        _map_batch (rows keyed by requirement ID), _run_id and _attempt merges those rows into the saved checkpoint.
+        Each request remains limited to 1 MB.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object}
+      responses:
+        '204': {description: Saved}
+  /worker/document-versions/{id}/content:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [worker]
+      operationId: workerGetDocumentContent
+      security: [{worker: []}]
+      description: >
+        Added in 1.1.0 (CR-15, decision D-001). Original bytes of a document version, for the worker that
+        currently holds the lease on a job whose input lists this version. Any other request is refused.
+      responses:
+        '200':
+          description: Original bytes
+          content:
+            application/octet-stream:
+              schema: {type: string, format: binary}
+        '404': {$ref: '#/components/responses/Problem'}
+        '410': {$ref: '#/components/responses/Problem'}
+  /worker/document-versions/{id}/canonical:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [worker]
+      operationId: workerGetCanonicalDocument
+      security: [{worker: []}]
+      description: >
+        Added in 1.5.0 (decision D-005, closes KI-16). The latest stored canonical document of a version, for the
+        worker that currently holds the lease on a job whose input lists this version (same rule as /content).
+        404 when the version is unknown or has not been parsed.
+      responses:
+        '200':
+          description: Canonical document
+          content:
+            application/json:
+              schema: {$ref: 'schemas/canonical-document.schema.json'}
+        '404': {$ref: '#/components/responses/Problem'}
+        '410': {$ref: '#/components/responses/Problem'}
+  /worker/ai-config:
+    get:
+      tags: [worker]
+      operationId: workerAiConfig
+      security: [{worker: []}]
+      description: >
+        Added in 1.14.0 (D-016). The organisation's AI provider with its key, for the worker only. A remote provider without a
+        usable key comes back as the local model (key_missing true).
+      responses:
+        '200': {description: Settings with api_key}
+  /worker/jobs/{id}/result:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [worker]
+      operationId: submitJobResult
+      security: [{worker: []}]
+      description: Idempotent on job_id and attempt. The hub validates the payload before commit.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: 'schemas/job-result.schema.json'}
+      responses:
+        '202': {description: Accepted}
+        '409': {$ref: '#/components/responses/Problem'}
+        '422': {$ref: '#/components/responses/Problem'}
+  /audit/verify:
+    get:
+      tags: [identity]
+      operationId: verifyAuditChain
+      description: Added in 1.3.0 (CR-13, D-003). Recomputes the organisation's audit hash chain. Managers and administrators only.
+      responses:
+        '200':
+          description: Chain status
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, events]
+                properties:
+                  ok: {type: boolean}
+                  events: {type: integer}
+                  broken_at: {type: [integer, 'null']}
+        '403': {$ref: '#/components/responses/Problem'}
+  /users:
+    get:
+      tags: [identity]
+      operationId: listUsers
+      description: Added in 1.12.0 (D-013, FR-19). Administrators see every account with email and roles; others see active colleagues' names and roles, to assign work.
+      responses:
+        '200':
+          description: People
+          content:
+            application/json:
+              schema: {type: array, items: {$ref: '#/components/schemas/User'}}
+    post:
+      tags: [identity]
+      operationId: createUser
+      description: Added in 1.12.0 (D-013). email, display_name, roles, password (12 characters or more). 409 for an existing email. Permission user.manage.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, display_name, roles, password]
+              properties:
+                email: {type: string}
+                display_name: {type: string}
+                roles: {type: array, items: {type: string}}
+                password: {type: string, minLength: 12}
+                department: {type: [string, 'null']}
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/User'}
+        '409': {$ref: '#/components/responses/Problem'}
+  /users/{id}:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [identity]
+      operationId: updateUser
+      description: >
+        Added in 1.12.0 (D-013). display_name, roles, is_active, department. Changing roles or deactivating ends the
+        person's sessions. An administrator cannot remove their own admin role or deactivate themselves (409).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, properties: {display_name: {type: string}, roles: {type: array, items: {type: string}}, is_active: {type: boolean}}}
+      responses:
+        '200':
+          description: Updated
+          content:
+            application/json:
+              schema: {$ref: '#/components/schemas/User'}
+        '409': {$ref: '#/components/responses/Problem'}
+  /users/{id}/password:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [identity]
+      operationId: setUserPassword
+      description: Added in 1.12.0 (D-013). Sets a new password (12 characters or more) and ends the person's sessions. Audited without the value.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [password], properties: {password: {type: string, minLength: 12}}}
+      responses:
+        '204': {description: Changed}
+  /tasks/{id}/assign:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [workflow]
+      operationId: reassignTask
+      description: Added in 1.12.0 (D-013). New active assignee (and optional due date); the history records the change. Permission task.assign.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [assignee_id], properties: {assignee_id: {type: string, format: uuid}, due_at: {type: [string, 'null'], format: date-time}}}
+      responses:
+        '200': {description: Reassigned}
+  /tasks/{id}/history:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    get:
+      tags: [workflow]
+      operationId: taskHistory
+      description: Added in 1.12.0 (D-013). Every move and reassignment, oldest first.
+      responses:
+        '200': {description: History}
+  /tenders/{tender_id}/retention-requests:
+    parameters: [{$ref: '#/components/parameters/TenderId'}]
+    post:
+      tags: [workflow]
+      operationId: requestRetentionDelete
+      description: Added in 1.12.0 (D-013, FR-21). A Manager asks to delete a closed tender's files. One pending request per tender.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [reason], properties: {reason: {type: string, maxLength: 2000}}}
+      responses:
+        '201': {description: Requested}
+        '409': {$ref: '#/components/responses/Problem'}
+  /retention-requests:
+    get:
+      tags: [workflow]
+      operationId: listRetentionRequests
+      description: Added in 1.12.0 (D-013). Permission user.manage.
+      responses:
+        '200': {description: Requests}
+  /retention-requests/{id}/decide:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [workflow]
+      operationId: decideRetentionRequest
+      description: >
+        Added in 1.12.0 (D-013, FR-21). An administrator other than the requester approves or rejects. Approval deletes
+        the tender's original files (unless another tender shares the same file) and parses; content then answers 410.
+        The tender record, requirements, reviews, decisions, outcome and audit trail are kept.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [approve], properties: {approve: {type: boolean}, note: {type: string}}}
+      responses:
+        '200': {description: Decided}
+        '409': {$ref: '#/components/responses/Problem'}
+  /feedback:
+    get:
+      tags: [workflow]
+      operationId: listFeedback
+      description: Added in 1.13.0 (D-014, FR-43). Corrections and rejections from review with triage state, the item and its first source, and counts by reason code and by extractor (found_by). Permission triage.manage.
+      parameters:
+        - {name: state, in: query, schema: {type: string, enum: [new, regression, dismissed]}}
+        - {name: reason, in: query, schema: {type: string}}
+      responses:
+        '200': {description: Feedback with counts}
+  /feedback/{id}/triage:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [workflow]
+      operationId: triageFeedback
+      description: >
+        Added in 1.13.0 (D-014). new, regression or dismissed. regression adds (or reactivates) a regression case: the
+        item's first quote and page with expected (present, and optionally category, modality, disqualifying); a
+        rejection defaults to present = false. dismissed deactivates the case. Permission triage.manage.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [state]
+              properties:
+                state: {type: string, enum: [new, regression, dismissed]}
+                note: {type: string}
+                expected:
+                  type: object
+                  properties: {present: {type: boolean}, category: {type: string}, modality: {type: string}, disqualifying: {type: boolean}}
+      responses:
+        '200': {description: Triaged}
+  /regression-cases:
+    get:
+      tags: [workflow]
+      operationId: listRegressionCases
+      description: Added in 1.13.0 (D-014). Active regression cases. Permission triage.manage.
+      responses:
+        '200': {description: Cases}
+  /packs:
+    get:
+      tags: [workflow]
+      operationId: listPacks
+      description: Added in 1.13.0 (D-014, FR-45). Every pack with settings, state (draft, active, retired) and its last gate; gate_current says whether it covered the current regression set.
+      responses:
+        '200': {description: Packs}
+    post:
+      tags: [workflow]
+      operationId: createPack
+      description: >
+        Added in 1.13.0 (D-014). A draft pack: version (x.y.z) and settings. Allowed settings: model, model_options
+        (temperature, seed, num_ctx, num_thread, num_predict), skip_contents_windows, number_words, table_row_min_words.
+        Permission pack.activate.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {type: object, required: [version, settings], properties: {version: {type: string}, settings: {type: object}, notes: {type: string}}}
+      responses:
+        '201': {description: Created}
+        '409': {$ref: '#/components/responses/Problem'}
+  /packs/{id}/evaluate:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [workflow]
+      operationId: evaluatePack
+      description: Added in 1.13.0 (D-014). Queues evaluate_pack with the pack's settings and every active case in input.options; the worker's result (manifest.metrics.gate) becomes the pack's gate.
+      responses:
+        '202':
+          description: Queued
+          content:
+            application/json:
+              schema: {$ref: 'schemas/processing-job.schema.json'}
+  /packs/{id}/activate:
+    parameters: [{$ref: '#/components/parameters/Id'}]
+    post:
+      tags: [workflow]
+      operationId: activatePack
+      description: >
+        Added in 1.13.0 (D-014, FR-45). Only when the pack's last gate covered every active regression case and none
+        failed (409 otherwise). The previously active pack is retired and kept for rollback. Every job queued afterwards
+        carries the pack's settings in input.options.pack and its version in pack_version.
+      responses:
+        '200': {description: Active}
+        '409': {$ref: '#/components/responses/Problem'}
+  /packs/rollback:
+    post:
+      tags: [workflow]
+      operationId: rollbackPack
+      description: Added in 1.13.0 (D-014). Reactivates the pack that was active before the current one.
+      responses:
+        '200': {description: Rolled back}
+        '409': {$ref: '#/components/responses/Problem'}
+  /health:
+    get:
+      tags: [identity]
+      operationId: health
+      security: []
+      responses:
+        '200': {description: Healthy}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: tip_session}
+    worker: {type: http, scheme: bearer}
+  parameters:
+    TenderId: {name: tender_id, in: path, required: true, schema: {type: string, format: uuid}}
+    Id: {name: id, in: path, required: true, schema: {type: string, format: uuid}}
+    Cursor: {name: cursor, in: query, schema: {type: string}}
+    Limit: {name: limit, in: query, schema: {type: integer, minimum: 1, maximum: 200, default: 50}}
+    IdempotencyKey: {name: Idempotency-Key, in: header, schema: {type: string}}
+  responses:
+    Problem:
+      description: Problem document
+      content:
+        application/problem+json:
+          schema: {$ref: 'schemas/error.schema.json'}
+  schemas:
+    ChatTurn:
+      type: object
+      description: Added in 1.15.0 (D-018). One question about a tender and its checked answer. Labelled as AI in the UI.
+      required: [chat_id, question, answer, status, citations]
+      properties:
+        chat_id: {type: string, format: uuid}
+        question: {type: string}
+        asked_by: {type: string}
+        created_at: {type: string, format: date-time}
+        status: {type: string, enum: [supported, unsupported, not_found, no_answer, chat], description: "chat (added in 1.17.0): a greeting, thanks or help question answered without the AI and without tender facts."}
+        short_answer: {type: string, description: "Added in 1.15.1. One sentence that answers the question directly; answer holds the related details. Empty on older answers and when nothing was found."}
+        answer: {type: string}
+        citations:
+          type: array
+          items:
+            type: object
+            properties:
+              passage: {type: integer}
+              quote: {type: string}
+              verified: {type: boolean}
+              document_version_id: {type: string, format: uuid}
+              filename: {type: string}
+              doc_type: {type: string}
+              page: {type: integer}
+              bbox: {type: [array, 'null'], items: {type: number}}
+        dropped_quotes: {type: integer}
+        follow_ups: {type: array, maxItems: 3, items: {type: string}, description: "Added in 1.17.0. Up to 3 questions the person may ask next."}
+        provider: {type: string}
+        model: {type: string}
+        latency_ms: {type: integer}
+    LoginStep:
+      type: object
+      description: >
+        Added in 1.14.0 (D-017). dev_code only with a console provider and its dev echo setting. Since 1.16.0 (D-019) a
+        code may go by email (channel); phone_hint then holds the masked address, and purpose may be reset.
+      required: [next]
+      properties:
+        next: {type: string, enum: [otp, enroll]}
+        challenge_id: {type: string, format: uuid}
+        channel: {type: string, enum: [sms, email]}
+        phone_hint: {type: string}
+        expires_in: {type: integer}
+        purpose: {type: string, enum: [login, enroll, reset]}
+        dev_code: {type: string}
+        first_account: {type: boolean}
+    AiSettings:
+      type: object
+      description: Added in 1.14.0 (D-016).
+      properties:
+        provider: {type: string, enum: [ollama, sarvam, groq, gemini, openai_compatible]}
+        base_url: {type: string}
+        model: {type: string}
+        key_set: {type: boolean}
+        key_hint: {type: [string, 'null']}
+        use_for_extraction: {type: boolean}
+        use_for_summaries: {type: boolean}
+        use_for_compliance: {type: boolean}
+        parallel: {type: integer}
+        updated_at: {type: [string, 'null'], format: date-time}
+        updated_by_name: {type: [string, 'null']}
+        row_version: {type: integer}
+        providers: {type: object}
+    User:
+      type: object
+      required: [user_id, display_name, roles]
+      properties:
+        user_id: {type: string, format: uuid}
+        display_name: {type: string}
+        roles: {type: array, items: {type: string}}
+        permissions: {type: array, items: {type: string}}
+    CompanyEvidence:
+      type: object
+      description: Company evidence record (1.10.0, D-011, FR-26). The server sets evidence_id, expired, is_active, row_version and updated_at.
+      required: [kind, title]
+      properties:
+        evidence_id: {type: string, format: uuid}
+        kind: {type: string, enum: [turnover, net_worth, incorporation, registration, certification, purchase_order, completion_certificate, employee_count, financial_statement, other]}
+        title: {type: string, minLength: 1, maxLength: 300}
+        fact:
+          type: object
+          properties:
+            amount: {type: number, minimum: 0, description: Rupees}
+            period: {type: string, description: 'Financial year, for example FY 2024-25'}
+            date: {type: string, format: date}
+            count: {type: integer, minimum: 0}
+            client: {type: string}
+            scope: {type: string}
+            value_text: {type: string}
+        document_version_id: {type: [string, 'null'], format: uuid}
+        page: {type: [integer, 'null'], minimum: 1}
+        valid_from: {type: [string, 'null'], format: date}
+        valid_to: {type: [string, 'null'], format: date}
+        tags: {type: array, items: {type: string}}
+        product_id: {type: [string, 'null'], format: uuid}
+        expired: {type: boolean}
+        is_active: {type: boolean}
+        row_version: {type: integer}
+        updated_at: {type: [string, 'null']}
+    Task:
+      type: object
+      description: A task as the hub returns it (1.12.0, D-013). One item per task; requirement_ids of the earlier proposal is replaced by item_type and item_id.
+      required: [task_id, tender_id, title, assignee_id, state, row_version]
+      properties:
+        task_id: {type: string, format: uuid}
+        tender_id: {type: string, format: uuid}
+        tender_title: {type: [string, 'null']}
+        title: {type: string}
+        item_type: {type: string, enum: [none, requirement, checklist_item, compliance_result, document]}
+        item_id: {type: [string, 'null'], format: uuid}
+        assignee_id: {type: string, format: uuid}
+        assignee_name: {type: [string, 'null']}
+        created_by_name: {type: [string, 'null']}
+        due_at: {type: [string, 'null'], format: date-time}
+        state: {type: string, enum: [open, in_progress, submitted, approved, rejected, reopened, cancelled]}
+        note: {type: [string, 'null']}
+        row_version: {type: integer}
+        overdue: {type: boolean}
+        updated_at: {type: [string, 'null']}

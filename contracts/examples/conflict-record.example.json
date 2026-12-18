@@ -1,0 +1,43 @@
+{
+  "conflict_id": "77777777-7777-4777-8777-777777777777",
+  "tender_id": "22222222-2222-4222-8222-222222222222",
+  "attribute": "turnover.mse",
+  "severity": "critical",
+  "values": [
+    {
+      "value": "No relaxation",
+      "source": {
+        "document_version_id": "33333333-3333-4333-8333-333333333331",
+        "page": 1,
+        "bbox": null,
+        "block_id": "b-1-22",
+        "table_id": null,
+        "row": null,
+        "quote": "MSE Relaxation for Years of Experience and Turnover No",
+        "verification": "normalized",
+        "source_url": null
+      }
+    },
+    {
+      "value": "Rs 7.50 Crore",
+      "source": {
+        "document_version_id": "33333333-3333-4333-8333-333333333332",
+        "page": 77,
+        "bbox": [
+          72.0,
+          410.0,
+          300.0,
+          470.0
+        ],
+        "block_id": "b-77-9",
+        "table_id": "t-elig",
+        "row": 7,
+        "quote": "average annual turnover of Rs. 12 Crore (MSE / Start-ups – Rs. 7.50 Crores)",
+        "verification": "verbatim",
+        "source_url": null
+      }
+    }
+  ],
+  "status": "open",
+  "resolution": null
+}

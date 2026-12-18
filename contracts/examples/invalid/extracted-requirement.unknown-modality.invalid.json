@@ -1,0 +1,46 @@
+{
+  "requirement_id": "66666666-6666-4666-8666-666666666666",
+  "tender_id": "22222222-2222-4222-8222-222222222222",
+  "category": "eligibility",
+  "subcategory": "financial",
+  "attribute": "turnover.mse",
+  "text": "The Bidder must have registered average annual turnover of Rs. 12 Crore (MSE / Start-ups – Rs. 7.50 Crores)",
+  "normalized": {
+    "operator": "gte",
+    "value": 75000000,
+    "value_max": null,
+    "unit": "INR",
+    "date_anchor": "FY 2022-23 to FY 2024-25"
+  },
+  "modality": "probably",
+  "disqualifying": true,
+  "marks": null,
+  "proof_required": [
+    "Audited financial statements",
+    "CA certificate"
+  ],
+  "response_scheme": "yes_no",
+  "order_key": "B.1",
+  "sources": [
+    {
+      "document_version_id": "33333333-3333-4333-8333-333333333332",
+      "page": 77,
+      "bbox": [
+        72.0,
+        410.0,
+        300.0,
+        470.0
+      ],
+      "block_id": "b-77-9",
+      "table_id": "t-elig",
+      "row": 7,
+      "quote": "average annual turnover of Rs. 12 Crore (MSE / Start-ups – Rs. 7.50 Crores)",
+      "verification": "verbatim",
+      "source_url": null
+    }
+  ],
+  "confidence": 0.92,
+  "needs_review": true,
+  "review_status": "pending",
+  "run_id": "44444444-4444-4444-8444-444444444444"
+}

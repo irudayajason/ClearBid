@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tender-platform.local/contracts/v1/job-result.schema.json",
+  "title": "job-result",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "job_id",
+    "attempt",
+    "outcome",
+    "manifest"
+  ],
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "attempt": {
+      "type": "integer"
+    },
+    "outcome": {
+      "type": "string",
+      "enum": [
+        "succeeded",
+        "failed"
+      ]
+    },
+    "manifest": {
+      "$ref": "run-manifest.schema.json"
+    },
+    "canonical_document": {
+      "$ref": "canonical-document.schema.json"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "extracted-requirement.schema.json"
+      }
+    },
+    "conflicts": {
+      "type": "array",
+      "items": {
+        "$ref": "conflict-record.schema.json"
+      }
+    },
+    "checklist": {
+      "type": "array",
+      "items": {
+        "$ref": "checklist-item.schema.json"
+      }
+    },
+    "amendments": {
+      "type": "array",
+      "items": {
+        "$ref": "amendment.schema.json"
+      }
+    },
+    "document_summary": {
+      "$ref": "document-summary.schema.json"
+    },
+    "compliance_results": {
+      "type": "array",
+      "items": {
+        "$ref": "compliance-result.schema.json"
+      }
+    },
+    "error": {
+      "$ref": "error.schema.json"
+    }
+  }
+}

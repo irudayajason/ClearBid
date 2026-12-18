@@ -1,0 +1,22 @@
+{
+  "run_id": "44444444-4444-4444-8444-444444444444",
+  "job_id": "55555555-5555-4555-8555-555555555555",
+  "started_at": "2026-07-01T10:00:00Z",
+  "finished_at": "2026-07-01T10:00:00Z",
+  "pack_version": "0.1.0",
+  "components": [
+    {
+      "role": "parser",
+      "name": "docling",
+      "version": "2.145.0",
+      "config_hash": null
+    }
+  ],
+  "hardware": {
+    "worker_id": "darshan-laptop",
+    "gpu": "RTX 4050 Laptop",
+    "vram_mb": 6141,
+    "ram_mb": 15974
+  },
+  "metrics": {}
+}

@@ -1,0 +1,84 @@
+{
+  "schema_version": "1.0.0",
+  "document_version_id": "33333333-3333-4333-8333-333333333332",
+  "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "parser": {
+    "name": "docling",
+    "version": "2.145.0",
+    "config_hash": null
+  },
+  "pages": [
+    {
+      "page": 27,
+      "width": 612,
+      "height": 792,
+      "rotation": 0,
+      "text_source": "native",
+      "quality": {
+        "score": 0.97,
+        "flags": []
+      }
+    }
+  ],
+  "blocks": [
+    {
+      "block_id": "b-27-1",
+      "type": "heading",
+      "page": 27,
+      "order": 1,
+      "bbox": null,
+      "text": "Table A - Technical and Functional Compliance Criteria",
+      "section_path": [
+        "2. Evaluation process"
+      ],
+      "confidence": 0.9
+    }
+  ],
+  "tables": [
+    {
+      "table_id": "t-table-a",
+      "pages": [
+        27,
+        28
+      ],
+      "n_rows": 2,
+      "n_cols": 4,
+      "cells": [
+        {
+          "row": 0,
+          "col": 0,
+          "text": "Sr",
+          "is_header": true
+        },
+        {
+          "row": 1,
+          "col": 0,
+          "text": "1",
+          "page": 27
+        },
+        {
+          "row": 1,
+          "col": 1,
+          "text": "Does the solution support explicit, purpose-specific lawful consent capture prior to any personal data processing?",
+          "page": 27
+        }
+      ],
+      "continuation_confidence": 0.93,
+      "section_path": [
+        "2. Evaluation process"
+      ]
+    }
+  ],
+  "cross_references": [
+    {
+      "from_block": "b-27-1",
+      "target_text": "Annexure 12",
+      "resolved_block": null
+    }
+  ],
+  "coverage": {
+    "pages_total": 214,
+    "pages_ok": 214,
+    "failed_pages": []
+  }
+}

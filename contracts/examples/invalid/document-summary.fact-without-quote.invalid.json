@@ -1,0 +1,4 @@
+{"document_version_id": "33333333-3333-4333-8333-333333333331", "tender_id": null, "pages_total": 2, "pages_read": 2,
+ "detected_type": "bid_document", "type_basis": "rules", "type_reason": null,
+ "facts": [{"field": "reference", "label": "Bid Number", "value": "GEM/2026/B/1", "normalized": null, "page": 1}],
+ "ai_summary": null, "ai_note": null, "run_id": "44444444-4444-4444-8444-444444444444"}

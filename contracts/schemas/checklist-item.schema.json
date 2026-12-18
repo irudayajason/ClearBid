@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tender-platform.local/contracts/v1/checklist-item.schema.json",
+  "title": "checklist-item",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "checklist_item_id",
+    "tender_id",
+    "group",
+    "name",
+    "sources",
+    "status",
+    "run_id"
+  ],
+  "properties": {
+    "checklist_item_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "tender_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "bid_documents",
+        "eligibility_proof",
+        "money"
+      ]
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "serial": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "form_ref": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "for_requirement": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "evidence-reference.schema.json"
+      },
+      "minItems": 1
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "in_progress",
+        "done",
+        "not_applicable"
+      ]
+    },
+    "owner": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 100
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "note": {
+      "anyOf": [
+        {
+          "type": "string",
+          "maxLength": 2000
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "order_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "needs_review": {
+      "type": "boolean"
+    },
+    "run_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "row_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "updated_at": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "date-time"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  }
+}

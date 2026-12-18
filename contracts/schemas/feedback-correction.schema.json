@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://tender-platform.local/contracts/v1/feedback-correction.schema.json",
+  "title": "feedback-correction",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "feedback_id",
+    "organization_id",
+    "target_type",
+    "target_id",
+    "action",
+    "reason_code",
+    "reviewer_id",
+    "run_id",
+    "created_at"
+  ],
+  "properties": {
+    "feedback_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "organization_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "target_type": {
+      "type": "string",
+      "enum": [
+        "requirement",
+        "compliance_result",
+        "table",
+        "conflict"
+      ]
+    },
+    "target_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "action": {
+      "type": "string",
+      "enum": [
+        "approve",
+        "correct",
+        "reject",
+        "add_missing"
+      ]
+    },
+    "before": {},
+    "after": {},
+    "reason_code": {
+      "type": "string",
+      "enum": [
+        "none",
+        "wrong_value",
+        "wrong_category",
+        "missed_item",
+        "false_item",
+        "bad_evidence",
+        "parse_error",
+        "ocr_error",
+        "other"
+      ]
+    },
+    "comment": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reviewer_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "run_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "format": "uuid"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "share_scope": {
+      "type": "string",
+      "enum": [
+        "organization",
+        "de_identified_global"
+      ]
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}
