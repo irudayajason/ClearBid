@@ -1,0 +1,121 @@
+{
+  "document_version_id": "30f3bc9a-df18-4db9-bed3-e10a86b96eda",
+  "windows": 102,
+  "rules": {
+    "candidates": 1762,
+    "dropped_unverified": 82,
+    "dropped_duplicate": 143,
+    "from_tables": 121,
+    "verified_in_box": 110,
+    "skipped_label_rows": 27,
+    "skipped_qa_tables": 1,
+    "skipped_running_lines": 86,
+    "with_lead_in": 541,
+    "list_items_from_lead_in": 573,
+    "lead_in_unverified": 17,
+    "informational": 33,
+    "items": 1537,
+    "by_category": {
+      "submission": 41,
+      "other": 57,
+      "commercial": 144,
+      "scope": 278,
+      "technical": 785,
+      "legal": 163,
+      "scoring": 18,
+      "eligibility": 37,
+      "emd": 14
+    }
+  },
+  "validate": {
+    "returned": 2067,
+    "bad_unit": 0,
+    "unit_corrected": 21,
+    "quote_not_in_window": 16,
+    "not_on_page": 76,
+    "duplicate": 326,
+    "threshold_kept": 1043,
+    "threshold_dropped": 464,
+    "invalid_json_windows": 0,
+    "failed_windows": 0,
+    "split_windows": 27,
+    "model_s": 4455.8,
+    "cached_windows": 0,
+    "heading": 5,
+    "running_line": 10,
+    "introduction_only": 94,
+    "with_lead_in": 701,
+    "model_mandatory_not_used": 428,
+    "informational": 52
+  },
+  "merge": {
+    "confirmed_rule_items": 1313,
+    "model_only": 284,
+    "category_agrees": 680,
+    "category_changed": 633
+  },
+  "after": {
+    "items": 1821,
+    "by_found_by": {
+      "rules": 224,
+      "rules+model": 1313,
+      "model": 284
+    },
+    "by_modality": {
+      "unknown": 330,
+      "mandatory": 1335,
+      "preferred": 88,
+      "informational": 68
+    },
+    "with_lead_in": 629,
+    "disqualifying": 35,
+    "rules": {
+      "items": 224,
+      "mandatory": 187,
+      "informational": 14,
+      "unknown": 2,
+      "with_obligation_word_in_text": 216,
+      "with_lead_in": 43
+    },
+    "rules+model": {
+      "items": 1313,
+      "mandatory": 1138,
+      "informational": 19,
+      "unknown": 91,
+      "with_obligation_word_in_text": 1208,
+      "with_lead_in": 498
+    },
+    "model": {
+      "items": 284,
+      "mandatory": 10,
+      "informational": 35,
+      "unknown": 237,
+      "with_obligation_word_in_text": 23,
+      "with_lead_in": 88
+    }
+  },
+  "checklist": {
+    "bid_documents": 18,
+    "eligibility_proof": 12,
+    "money": 0,
+    "dropped_unverified": 0,
+    "duplicate": 0,
+    "tables_used": 2,
+    "items": 30,
+    "gem": {
+      "bid_documents": 0,
+      "eligibility_proof": 0,
+      "money": 2,
+      "dropped_unverified": 0,
+      "duplicate": 0,
+      "tables_used": 0
+    },
+    "gem_items": 2
+  },
+  "seeded_cache_windows": 0,
+  "components": {
+    "obligations": "0.3.0",
+    "model_pass": "0.2.0",
+    "checklist": "0.1.0"
+  }
+}

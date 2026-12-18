@@ -1,0 +1,348 @@
+{
+  "tender_id": "267cefd1-9fc6-42e6-9798-5462e72ee6b5",
+  "jobs": [
+    [
+      "succeeded",
+      "done"
+    ],
+    [
+      "succeeded",
+      "done"
+    ]
+  ],
+  "items": 18,
+  "items_by_document": {
+    "GeM-Bidding-9532432-29-25.pdf": 17,
+    "(no source: not_stated)": 1
+  },
+  "verification": {
+    "verbatim": 17
+  },
+  "not_stated": [
+    "estimated_value"
+  ],
+  "values": {
+    "bid_number": {
+      "shown": "GEM/2026/B/7721392",
+      "normalized": {
+        "unit": null,
+        "value": "GEM/2026/B/7721392",
+        "operator": "text"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "Bid Number: GEM/2026/B/7721392",
+      "page": 1,
+      "bbox": [
+        345.75,
+        69.62255858699996,
+        550.0149375,
+        98.44628905800005
+      ]
+    },
+    "dated": {
+      "shown": "29-06-2026",
+      "normalized": {
+        "unit": "IST",
+        "value": "2026-06-29",
+        "operator": "eq"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "Dated: 29-06-2026",
+      "page": 1,
+      "bbox": [
+        345.75,
+        69.62255858699996,
+        550.0149375,
+        98.44628905800005
+      ]
+    },
+    "bid_end": {
+      "shown": "20-07-2026 15:00:00",
+      "normalized": {
+        "unit": "IST",
+        "value": "2026-07-20T15:00:00",
+        "operator": "eq"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "Bid End Date/Time 20-07-2026 15:00:00",
+      "page": 1,
+      "bbox": [
+        45.0,
+        195.07910162999997,
+        371.4211875,
+        210.19628905800005
+      ]
+    },
+    "bid_opening": {
+      "shown": "20-07-2026 15:30:00",
+      "normalized": {
+        "unit": "IST",
+        "value": "2026-07-20T15:30:00",
+        "operator": "eq"
+      },
+      "confidence": 0.646,
+      "needs_review": true,
+      "quote": "20-07-2026 15:30:00",
+      "page": 1,
+      "bbox": [
+        45.0,
+        218.32910162999997,
+        371.4211875,
+        245.12255858699996
+      ]
+    },
+    "offer_validity_days": {
+      "shown": "180 (Days)",
+      "normalized": {
+        "unit": "days",
+        "value": 180,
+        "operator": "eq"
+      },
+      "confidence": 0.646,
+      "needs_review": true,
+      "quote": "180 (Days)",
+      "page": 1,
+      "bbox": [
+        45.0,
+        252.82910162999997,
+        325.4439375,
+        279.62255858699996
+      ]
+    },
+    "ministry": {
+      "shown": "Ministry Of Finance",
+      "normalized": {
+        "unit": null,
+        "value": "Ministry Of Finance",
+        "operator": "text"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "Ministry/State Name Ministry Of Finance",
+      "page": 1,
+      "bbox": [
+        45.0,
+        287.32910162999997,
+        362.630625,
+        302.44628905800005
+      ]
+    },
+    "department": {
+      "shown": "Department Of Financial Services",
+      "normalized": {
+        "unit": null,
+        "value": "Department Of Financial Services",
+        "operator": "text"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "Department Name Department Of Financial Services",
+      "page": 1,
+      "bbox": [
+        45.0,
+        310.57910162999997,
+        427.11393749999996,
+        325.69628905800005
+      ]
+    },
+    "organisation": {
+      "shown": "Bank Of Baroda",
+      "normalized": {
+        "unit": null,
+        "value": "Bank Of Baroda",
+        "operator": "text"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "Organisation Name Bank Of Baroda",
+      "page": 1,
+      "bbox": [
+        45.0,
+        333.82910163,
+        346.56965625,
+        348.946289058
+      ]
+    },
+    "office": {
+      "shown": "It Department Bcc",
+      "normalized": {
+        "unit": null,
+        "value": "It Department Bcc",
+        "operator": "text"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "Office Name It Department Bcc",
+      "page": 1,
+      "bbox": [
+        45.0,
+        357.07910163,
+        358.31906250000003,
+        372.196289058
+      ]
+    },
+    "item_category": {
+      "shown": "Hiring of Agency for IT Projects- Milestone basis",
+      "normalized": {
+        "unit": null,
+        "value": "Hiring of Agency for IT Projects- Milestone basis",
+        "operator": "text"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "Item Category Hiring of Agency for IT Projects- Milestone basis",
+      "page": 1,
+      "bbox": [
+        45.0,
+        414.82910163,
+        490.68815624999996,
+        429.946289058
+      ]
+    },
+    "contract_period": {
+      "shown": "5 Year(s) 2 Day(s)",
+      "normalized": {
+        "unit": null,
+        "value": "5 Year(s) 2 Day(s)",
+        "operator": "text"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "Contract Period 5 Year(s) 2 Day(s)",
+      "page": 1,
+      "bbox": [
+        45.0,
+        438.07910163,
+        360.2251875,
+        453.19628905799993
+      ]
+    },
+    "min_avg_turnover": {
+      "shown": "1200 Lakh (s)",
+      "normalized": {
+        "unit": "INR lakh",
+        "value": 1200,
+        "operator": "gte"
+      },
+      "confidence": 0.646,
+      "needs_review": true,
+      "quote": "1200 Lakh (s)",
+      "page": 1,
+      "bbox": [
+        45.0,
+        461.32910162999997,
+        337.6783125,
+        499.37255858699996
+      ]
+    },
+    "past_experience_years": {
+      "shown": "3 Year (s)",
+      "normalized": {
+        "unit": "years",
+        "value": 3,
+        "operator": "gte"
+      },
+      "confidence": 0.646,
+      "needs_review": true,
+      "quote": "3 Year (s)",
+      "page": 1,
+      "bbox": [
+        45.0,
+        507.07910162999997,
+        319.33846875,
+        549.622558587
+      ]
+    },
+    "mse_relaxation": {
+      "shown": "No",
+      "normalized": {
+        "unit": null,
+        "value": "No",
+        "operator": "eq"
+      },
+      "confidence": 0.646,
+      "needs_review": true,
+      "quote": "No",
+      "page": 1,
+      "bbox": [
+        45.0,
+        555.04394538,
+        288.18956249999997,
+        590.872558587
+      ]
+    },
+    "startup_relaxation": {
+      "shown": "No",
+      "normalized": {
+        "unit": null,
+        "value": "No",
+        "operator": "eq"
+      },
+      "confidence": 0.646,
+      "needs_review": true,
+      "quote": "No",
+      "page": 1,
+      "bbox": [
+        45.0,
+        596.29394538,
+        288.18956249999997,
+        632.122558587
+      ]
+    },
+    "emd_amount": {
+      "shown": "10000000",
+      "normalized": {
+        "unit": "INR",
+        "value": 10000000,
+        "operator": "eq"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "EMD Amount 10000000",
+      "page": 2,
+      "bbox": [
+        46.5,
+        584.122558587,
+        362.37825,
+        619.696289058
+      ]
+    },
+    "epbg_percent": {
+      "shown": "5.00",
+      "normalized": {
+        "unit": "%",
+        "value": 5.0,
+        "operator": "eq"
+      },
+      "confidence": 0.76,
+      "needs_review": true,
+      "quote": "ePBG Percentage(%) 5.00",
+      "page": 2,
+      "bbox": [
+        46.5,
+        686.122558587,
+        362.37825,
+        758.122558587
+      ]
+    },
+    "estimated_value": {
+      "shown": "not_stated",
+      "normalized": null,
+      "confidence": 1.0,
+      "needs_review": true,
+      "quote": null,
+      "page": null,
+      "bbox": null
+    }
+  },
+  "label_check": "label file has no values yet",
+  "acceptance": {
+    "1_metadata_items_without_manual_start": true,
+    "2_matches_human_labels": true,
+    "3_every_quote_verified": true,
+    "4_sidbi_invents_nothing": true
+  }
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "candidate": "pdfplumber",
+    "doc": "RFP-BOB",
+    "pages": [
+      21,
+      33
+    ],
+    "resources": {
+      "seconds": 6.21,
+      "peak_rss_mb": 1163,
+      "vram_before_mb": 221,
+      "peak_vram_used_mb": 221,
+      "max_gpu_temp_c": 42,
+      "mean_gpu_util_pct": 0.0
+    },
+    "seconds_per_page": 0.478,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.7899,
+    "token_precision": 1.0,
+    "blocks": 22,
+    "tables": 3,
+    "multi_page_tables": 2,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 1.0,
+    "merged_word_cells": 1,
+    "merged_word_examples": [
+      "Does the solution classify data at\ndatabase/table/column/file/document level?"
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null,
+    "table_a_serials_found": 90,
+    "table_a_missing": [],
+    "marks": {
+      "criteria_marks": {
+        "1": 15,
+        "5": 5,
+        "7": 5
+      },
+      "stated_total": 100,
+      "sum": 25,
+      "consistent": false
+    }
+  },
+  {
+    "candidate": "pdfplumber",
+    "doc": "RFP-BOB",
+    "pages": [
+      76,
+      80
+    ],
+    "resources": {
+      "seconds": 1.54,
+      "peak_rss_mb": 1105,
+      "vram_before_mb": 221,
+      "peak_vram_used_mb": 221,
+      "max_gpu_temp_c": 41,
+      "mean_gpu_util_pct": null
+    },
+    "seconds_per_page": 0.309,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.9796,
+    "token_precision": 1.0,
+    "blocks": 7,
+    "tables": 1,
+    "multi_page_tables": 1,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 1.0,
+    "merged_word_cells": 1,
+    "merged_word_examples": [
+      "The Bidder to give an undertaking\nthat they will enable Integration\ncapability and complete the\nintegration process whenever the\nNational Consent Management Portal\nFramework is made live by\nGovernment without any additional\ncost to bank. (Ref. Business\nRequirements Documents issued by\nNeGD a division under MEITY on\nApril 15, 2025, available on\nhttps://msh.meity.gov.in/whatsnew/\nBusiness Requirement Document for\nConsent Management)."
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  },
+  {
+    "candidate": "pdfplumber",
+    "doc": "PREBID-BOB",
+    "pages": [
+      1,
+      5
+    ],
+    "resources": {
+      "seconds": 4.5,
+      "peak_rss_mb": 924,
+      "vram_before_mb": 221,
+      "peak_vram_used_mb": 221,
+      "max_gpu_temp_c": 40,
+      "mean_gpu_util_pct": null
+    },
+    "seconds_per_page": 0.9,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.9535,
+    "token_precision": 0.9684,
+    "blocks": 10,
+    "tables": 1,
+    "multi_page_tables": 1,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 1.0,
+    "merged_word_cells": 144,
+    "merged_word_examples": [
+      "WillBankprovideAPIs,interfacespecifications,datadictionaries,and\ntechnical support for all integrations?",
+      "Biddermusthavesuccessfullyimplementedorbecurrentlyimplementing\natleastoneofthe7listedmodulesforatleastoneorganisationintheBFSI\nsector / Government / PSU in India, as solution implementer.",
+      "Biddermusthavesuccessfullyimplementedorbecurrentlyimplementing\natleastoneofthe7listedmodulesforatleastoneorganisationintheBFSI\nsector / Government / PSU in India, as solution implementer."
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  },
+  {
+    "candidate": "pdfplumber",
+    "doc": "GEM-BOB",
+    "pages": [
+      1,
+      7
+    ],
+    "resources": {
+      "seconds": 6.79,
+      "peak_rss_mb": 423,
+      "vram_before_mb": 276,
+      "peak_vram_used_mb": 340,
+      "max_gpu_temp_c": 41,
+      "mean_gpu_util_pct": 14.9
+    },
+    "seconds_per_page": 0.97,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.9949,
+    "token_precision": 1.0,
+    "blocks": 31,
+    "tables": 8,
+    "multi_page_tables": 2,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 1.0,
+    "merged_word_cells": 27,
+    "merged_word_examples": [
+      "(cid:1)(cid:1)बबडड बबंदंद हहोोनने े कक(cid:16)(cid:16) तताारर(cid:19)(cid:19)खख//ससममयय /Bid End Date/Time",
+      "(cid:1)(cid:1)बबडड खखुलुलनने े कक(cid:16)(cid:16) तताारर(cid:19)(cid:19)खख//ससममयय /Bid Opening\nDate/Time",
+      "ममं(cid:32)ं(cid:32)ााललयय//रराा(cid:33)(cid:33)यय ककाा ननाामम/Ministry/State Name"
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  },
+  {
+    "candidate": "pdfplumber",
+    "doc": "RFP-BOB",
+    "pages": "all",
+    "resources": {
+      "seconds": 63.08,
+      "peak_rss_mb": 1202,
+      "vram_before_mb": 290,
+      "peak_vram_used_mb": 290,
+      "max_gpu_temp_c": 41,
+      "mean_gpu_util_pct": 0.0
+    },
+    "seconds_per_page": 0.295,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.9854,
+    "token_precision": 0.9971,
+    "blocks": 437,
+    "tables": 40,
+    "multi_page_tables": 11,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 1.0,
+    "merged_word_cells": 9,
+    "merged_word_examples": [
+      "Mr. Satish Tirkey,\nContact Details – Ph.: 022-6917-4112 / 4124,\nEmail: rfp.it.procurement@bankofbaroda.co.in\nPostal Address: The Chief Manager (IT Procurement),\nBank of Baroda, Dena Bhavan, Ground Floor, A-Wing,\nPatel Estate Road, Vaishali Nagar, Jogeshwari (West),\nMumbai Maharashtra – 400102.",
+      "o Pre bid meeting will be held online through Bank’s\nOnline Meeting Platform (i.e. Microsoft Teams) on\n06th July 2026 at 03:00 P.M.\no Bidder to submit a maximum of -2- participant’s names,\ncontact numbers, designations and e-mail IDs on\nrfp.it.procurement@bankofbaroda.com in advance\nbefore pre-bid meeting along with pre-bid clarification.\no Bidder representatives will have to click the link below\nto join the Pre-bid meeting:\no https://teams.microsoft.com/meet/44547115157947?p=4DM3\nGXU5WJ9pUqAc05\no Meeting ID: 445 471 151 579 47\no Passcode: CD2Pz33A",
+      "o Pre bid meeting will be held online through Bank’s\nOnline Meeting Platform (i.e. Microsoft Teams) on\n06th July 2026 at 03:00 P.M.\no Bidder to submit a maximum of -2- participant’s names,\ncontact numbers, designations and e-mail IDs on\nrfp.it.procurement@bankofbaroda.com in advance\nbefore pre-bid meeting along with pre-bid clarification.\no Bidder representatives will have to click the link below\nto join the Pre-bid meeting:\no https://teams.microsoft.com/meet/44547115157947?p=4DM3\nGXU5WJ9pUqAc05\no Meeting ID: 445 471 151 579 47\no Passcode: CD2Pz33A"
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  }
+]

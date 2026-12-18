@@ -1,0 +1,58 @@
+{
+  "tender_id": "267cefd1-9fc6-42e6-9798-5462e72ee6b5",
+  "reviews": [
+    [
+      "gem.bid_end",
+      "approve",
+      201
+    ],
+    [
+      "gem.organisation",
+      "approve",
+      201
+    ],
+    [
+      "gem.contract_period",
+      "correct",
+      201
+    ]
+  ],
+  "feedback_schema_errors": 0,
+  "after_reload": {
+    "corrected_status": "corrected",
+    "reviewed_value": {
+      "note": "acceptance test: wording normalised",
+      "value": "5 years 2 days"
+    },
+    "original_normalized_unchanged": true,
+    "original_quote_unchanged": true,
+    "history": [
+      [
+        "correct",
+        "Asha Desk"
+      ]
+    ]
+  },
+  "after_reparse": {
+    "job": "d8e368e9-a30e-4a24-a0af-6cb941cc60e1",
+    "new_item_ids": true,
+    "statuses": {
+      "gem.bid_end": "approved",
+      "gem.organisation": "approved",
+      "gem.contract_period": "corrected"
+    },
+    "corrected_value_kept": {
+      "note": "acceptance test: wording normalised",
+      "value": "5 years 2 days"
+    },
+    "others_pending": [
+      "pending"
+    ]
+  },
+  "acceptance": {
+    "1_correction_persists_original_kept_history": true,
+    "2_feedback_records_schema_valid": true,
+    "3_permissions_and_versions": "covered by apps/api/tests/test_reviews.py",
+    "4_decisions_carried_over_on_reparse": true
+  }
+}

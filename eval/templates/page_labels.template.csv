@@ -1,0 +1,2 @@
+tender_id,doc_id,page,machine_label,human_label,readability,section,has_requirements,tables,notes,labeller,labelled_at,verified_by,dataset_version
+BOB-DPDP,RFP-BOB,77,text_layer_ok,,good|degraded|unreadable,<section heading>,yes|no,<count>,,<name>,YYYY-MM-DD,,0.1.0

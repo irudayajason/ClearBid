@@ -1,0 +1,13 @@
+{
+  "uploads": [
+    [
+      "GEM-BOB",
+      "bid_document"
+    ],
+    [
+      "GEM-SIDBI",
+      "bid_document"
+    ]
+  ],
+  "labels": "D:\\Government Tender Analysis\\tender-platform-docs\\eval\\labels\\BOB-DPDP\\0.2.0\\gem_metadata.csv"
+}

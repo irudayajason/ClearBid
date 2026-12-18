@@ -1,0 +1,24 @@
+{
+  "leftover_before_first_start": [],
+  "stale_jobs_finished": [],
+  "leftover_after_start": [],
+  "checkpoint_next_page_at_kill": 76,
+  "work_folder_during_run": [
+    "tip-job-pf8_tdty"
+  ],
+  "state_after_kill": "running|1|76",
+  "work_folder_after_kill": [
+    "tip-job-pf8_tdty"
+  ],
+  "killed_run_folder_left_after_restart": [],
+  "resume_seconds": 73.4,
+  "final_state": "succeeded",
+  "final_attempt": 2,
+  "resumed_from_page": 76,
+  "resume_parse_seconds": 34.123,
+  "work_folder_after_job": [],
+  "acceptance": {
+    "7_resumed_from_checkpoint_after_kill": true,
+    "8_no_temp_files_after_job": true
+  }
+}

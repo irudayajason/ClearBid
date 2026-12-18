@@ -1,0 +1,33 @@
+{
+  "leftover_before_first_start": [
+    "tip-job-lnialfag"
+  ],
+  "stale_jobs_finished": [
+    [
+      "succeeded",
+      "2"
+    ]
+  ],
+  "leftover_after_start": [],
+  "checkpoint_next_page_at_kill": 76,
+  "work_folder_during_run": [
+    "tip-job-6byudsjh"
+  ],
+  "state_after_kill": "running|1|76",
+  "work_folder_after_kill": [
+    "tip-job-6byudsjh"
+  ],
+  "work_folder_after_restart": [
+    "tip-job-6byudsjh"
+  ],
+  "resume_seconds": 86.9,
+  "final_state": "succeeded",
+  "final_attempt": 2,
+  "resumed_from_page": 76,
+  "resume_parse_seconds": 34.98,
+  "work_folder_after_job": [],
+  "acceptance": {
+    "7_resumed_from_checkpoint_after_kill": true,
+    "8_no_temp_files_after_job": false
+  }
+}

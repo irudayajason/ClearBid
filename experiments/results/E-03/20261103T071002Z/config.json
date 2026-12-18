@@ -1,0 +1,71 @@
+{
+  "pages": [
+    21,
+    22,
+    27,
+    53,
+    76,
+    77,
+    78,
+    111,
+    154
+  ],
+  "windows": 4,
+  "options": {
+    "temperature": 0.0,
+    "seed": 7,
+    "num_ctx": 8192
+  },
+  "system": "You extract every requirement a bidder must meet from a government tender excerpt. Copy each requirement's sentence exactly as written into 'quote'. Do not paraphrase, summarise or invent. If the excerpt has no requirements, return an empty list.",
+  "schema": {
+    "type": "object",
+    "required": [
+      "requirements"
+    ],
+    "properties": {
+      "requirements": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": [
+            "quote",
+            "category",
+            "modality"
+          ],
+          "properties": {
+            "quote": {
+              "type": "string"
+            },
+            "category": {
+              "type": "string",
+              "enum": [
+                "metadata",
+                "eligibility",
+                "emd",
+                "bom",
+                "scope",
+                "technical",
+                "commercial",
+                "proof",
+                "submission",
+                "scoring",
+                "legal",
+                "other"
+              ]
+            },
+            "modality": {
+              "type": "string",
+              "enum": [
+                "mandatory",
+                "preferred",
+                "informational",
+                "unknown"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "repeat": 3
+}

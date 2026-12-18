@@ -1,0 +1,8 @@
+{
+  "tender": "267cefd1-9fc6-42e6-9798-5462e72ee6b5",
+  "approve": [
+    "gem.bid_end",
+    "gem.organisation"
+  ],
+  "correct": "gem.contract_period"
+}

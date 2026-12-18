@@ -1,0 +1,206 @@
+[
+  {
+    "candidate": "docling-cpu",
+    "doc": "GEM-BOB",
+    "pages": "1-7",
+    "body_recall": 0.6624,
+    "pages_scored": 7,
+    "pages_losing_over_half": [
+      {
+        "page": 2,
+        "body_words": 409,
+        "recall": 0.364
+      },
+      {
+        "page": 7,
+        "body_words": 205,
+        "recall": 0.468
+      }
+    ]
+  },
+  {
+    "candidate": "docling-cpu",
+    "doc": "PREBID-BOB",
+    "pages": "1-5",
+    "body_recall": 0.8599,
+    "pages_scored": 5,
+    "pages_losing_over_half": []
+  },
+  {
+    "candidate": "docling-cpu",
+    "doc": "RFP-BOB",
+    "pages": "21-33",
+    "body_recall": 0.9505,
+    "pages_scored": 13,
+    "pages_losing_over_half": []
+  },
+  {
+    "candidate": "docling-cpu",
+    "doc": "RFP-BOB",
+    "pages": "76-80",
+    "body_recall": 0.7533,
+    "pages_scored": 5,
+    "pages_losing_over_half": [
+      {
+        "page": 80,
+        "body_words": 41,
+        "recall": 0.0
+      }
+    ]
+  },
+  {
+    "candidate": "docling-cuda",
+    "doc": "GEM-BOB",
+    "pages": "1-7",
+    "body_recall": 0.6624,
+    "pages_scored": 7,
+    "pages_losing_over_half": [
+      {
+        "page": 2,
+        "body_words": 409,
+        "recall": 0.364
+      },
+      {
+        "page": 7,
+        "body_words": 205,
+        "recall": 0.468
+      }
+    ]
+  },
+  {
+    "candidate": "docling-cuda",
+    "doc": "PREBID-BOB",
+    "pages": "1-5",
+    "body_recall": 0.8599,
+    "pages_scored": 5,
+    "pages_losing_over_half": []
+  },
+  {
+    "candidate": "docling-cuda",
+    "doc": "RFP-BOB",
+    "pages": "1-214",
+    "body_recall": 0.9221,
+    "pages_scored": 212,
+    "pages_losing_over_half": [
+      {
+        "page": 4,
+        "body_words": 272,
+        "recall": 0.408
+      },
+      {
+        "page": 5,
+        "body_words": 187,
+        "recall": 0.0
+      },
+      {
+        "page": 6,
+        "body_words": 225,
+        "recall": 0.0
+      },
+      {
+        "page": 70,
+        "body_words": 24,
+        "recall": 0.0
+      },
+      {
+        "page": 80,
+        "body_words": 41,
+        "recall": 0.0
+      }
+    ]
+  },
+  {
+    "candidate": "docling-cuda",
+    "doc": "RFP-BOB",
+    "pages": "21-33",
+    "body_recall": 0.9505,
+    "pages_scored": 13,
+    "pages_losing_over_half": []
+  },
+  {
+    "candidate": "docling-cuda",
+    "doc": "RFP-BOB",
+    "pages": "76-80",
+    "body_recall": 0.7533,
+    "pages_scored": 5,
+    "pages_losing_over_half": [
+      {
+        "page": 80,
+        "body_words": 41,
+        "recall": 0.0
+      }
+    ]
+  },
+  {
+    "candidate": "pdfplumber",
+    "doc": "GEM-BOB",
+    "pages": "1-7",
+    "body_recall": 0.9949,
+    "pages_scored": 7,
+    "pages_losing_over_half": []
+  },
+  {
+    "candidate": "pdfplumber",
+    "doc": "PREBID-BOB",
+    "pages": "1-5",
+    "body_recall": 0.9833,
+    "pages_scored": 5,
+    "pages_losing_over_half": []
+  },
+  {
+    "candidate": "pdfplumber",
+    "doc": "RFP-BOB",
+    "pages": "1-214",
+    "body_recall": 0.9847,
+    "pages_scored": 212,
+    "pages_losing_over_half": [
+      {
+        "page": 22,
+        "body_words": 264,
+        "recall": 0.125
+      },
+      {
+        "page": 23,
+        "body_words": 253,
+        "recall": 0.107
+      },
+      {
+        "page": 25,
+        "body_words": 180,
+        "recall": 0.194
+      }
+    ]
+  },
+  {
+    "candidate": "pdfplumber",
+    "doc": "RFP-BOB",
+    "pages": "21-33",
+    "body_recall": 0.7809,
+    "pages_scored": 13,
+    "pages_losing_over_half": [
+      {
+        "page": 22,
+        "body_words": 264,
+        "recall": 0.125
+      },
+      {
+        "page": 23,
+        "body_words": 253,
+        "recall": 0.107
+      },
+      {
+        "page": 25,
+        "body_words": 180,
+        "recall": 0.194
+      }
+    ]
+  },
+  {
+    "candidate": "pdfplumber",
+    "doc": "RFP-BOB",
+    "pages": "76-80",
+    "body_recall": 0.9778,
+    "pages_scored": 5,
+    "pages_losing_over_half": []
+  }
+]

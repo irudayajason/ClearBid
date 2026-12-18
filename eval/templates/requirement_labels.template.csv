@@ -1,0 +1,2 @@
+label_id,tender_id,doc_id,page,quote,category,modality,disqualifying,attribute,operator,value,value_max,unit,marks,proof_required,response_scheme,labeller,labelled_at,second_labeller,agreement,adjudicated_by,adjudication_note,dataset_version
+BOB-DPDP-L0001,BOB-DPDP,RFP-BOB,77,"<exact text copied from the page>",eligibility,mandatory,true,average_annual_turnover,gte,<number>,,INR crore,,"<document named in the tender>",,<name>,YYYY-MM-DD,,,,,0.1.0

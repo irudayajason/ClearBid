@@ -1,0 +1,4 @@
+{
+  "tender": "ca2a6d54-3620-4fb0-a5ca-a43fa2f9b6c1",
+  "how": "manual browser run on http://localhost:5173 (built-in browser), upload via the same API call as the upload button"
+}

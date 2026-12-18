@@ -1,0 +1,54 @@
+# Evaluation dataset manifest. Source files are NOT stored here; only identity and hashes.
+# Sources live in "D:/Government Tender Analysis/Material Given By Manager-.../Material Given By Manager/".
+dataset_version: 0.1.0
+status: seed set only; no human-verified labels yet
+created: 2026-11-03
+owners: [Nahyan, Darshan]
+
+tenders:
+  - tender_id: BOB-DPDP
+    buyer: Bank of Baroda
+    category: software and services (BFSI, DPDP consent management)
+    access: public tender; pre-bid replies name at least one bidder, so they are not shared outside the team
+    set: seed
+    documents:
+      - doc_id: GEM-BOB
+        file: GeM-Bidding-9532432-29-25.pdf
+        pages: 7
+        sha256: 8cb83cfa682ff5a028544a83f3533a77bdbab7168c224a88c0e4bdf2125e6123
+        text_layer: yes, Hindi parts unreadable (CID glyphs) on pages 1-5 and 7
+      - doc_id: RFP-BOB
+        file: RFP-DPDP-29-25.pdf
+        pages: 214
+        sha256: c89d1bdbab95f3b8fab74da8f344f70785f8b01d5fbae8c8a4b95acd86052b4d
+        text_layer: yes on all pages; page 74 has private-use glyphs
+      - doc_id: PREBID-BOB
+        file: Prebid-clarifications-28-10.pdf
+        pages: 90
+        sha256: cd4d770f2b64f3b13229eeaccaae972b02be8c7273a94eeec16c689dfe9c99c7
+        text_layer: yes; CID glyphs on pages 10 and 90
+    missing: [addendum (MSE relaxation), GTC, SLA annex texts]
+  - tender_id: SIDBI-GEM
+    buyer: SIDBI
+    category: not recorded here; see registers/SOURCE_REGISTER.md S-C2 (read visually in Phase 1)
+    access: public tender
+    set: seed
+    documents:
+      - doc_id: GEM-SIDBI
+        file: Gem Bidding_10092026.pdf
+        pages: 7
+        sha256: cd372a6e628f01a4c0fc7c9e46ccad7d9d654674e42cd1eb9a319d308a65bcd7
+        text_layer: none on any page; needs OCR
+    missing: [SIDBI RFP, 7 linked GeM attachments]
+
+label_sets:
+  - path: labels/page_triage/v0.1/page_triage.csv
+    kind: page quality, machine pre-labels (pdfplumber, deterministic)
+    pages: 318
+    human_verified: 0
+  - path: labels/page_triage/v0.1/rfp_page_map.csv
+    kind: RFP-BOB page map with requirement-language counts, machine pre-labels
+    pages: 214
+    human_verified: 0
+
+target_composition: see testing/EVALUATION_DATASET.md (seed, dev 20-25, locked test 10-15)

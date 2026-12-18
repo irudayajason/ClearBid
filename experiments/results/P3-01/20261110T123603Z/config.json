@@ -1,0 +1,28 @@
+{
+  "hub": "http://127.0.0.1:8000",
+  "uploads": [
+    [
+      "GEM-BOB",
+      "bid_document"
+    ],
+    [
+      "GEM-SIDBI",
+      "bid_document"
+    ],
+    [
+      "RFP-BOB",
+      "rfp"
+    ],
+    [
+      "PREBID-BOB",
+      "prebid_reply"
+    ]
+  ],
+  "guarded_pages": [
+    4,
+    5,
+    6,
+    70,
+    80
+  ]
+}

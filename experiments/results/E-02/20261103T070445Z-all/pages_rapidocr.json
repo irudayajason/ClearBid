@@ -1,0 +1,179 @@
+[
+  {
+    "doc": "GEM-BOB",
+    "page": 1,
+    "seconds": 4.64,
+    "peak_rss_mb": 399,
+    "token_recall": 0.9815,
+    "token_precision": 0.9298,
+    "number_recall": 0.85
+  },
+  {
+    "doc": "GEM-BOB",
+    "page": 2,
+    "seconds": 3.65,
+    "peak_rss_mb": 694,
+    "token_recall": 0.9935,
+    "token_precision": 0.9268,
+    "number_recall": 0.8333
+  },
+  {
+    "doc": "GEM-BOB",
+    "page": 3,
+    "seconds": 5.85,
+    "peak_rss_mb": 675,
+    "token_recall": 0.9936,
+    "token_precision": 0.9851,
+    "number_recall": 0.8889
+  },
+  {
+    "doc": "GEM-BOB",
+    "page": 4,
+    "seconds": 3.84,
+    "peak_rss_mb": 567,
+    "token_recall": 0.9954,
+    "token_precision": 0.9731,
+    "number_recall": 0.8333
+  },
+  {
+    "doc": "GEM-BOB",
+    "page": 5,
+    "seconds": 4.9,
+    "peak_rss_mb": 567,
+    "token_recall": 0.9528,
+    "token_precision": 0.9478,
+    "number_recall": 0.8667
+  },
+  {
+    "doc": "GEM-BOB",
+    "page": 6,
+    "seconds": 13.39,
+    "peak_rss_mb": 586,
+    "token_recall": 0.8955,
+    "token_precision": 0.9746,
+    "number_recall": 0.7917
+  },
+  {
+    "doc": "GEM-BOB",
+    "page": 7,
+    "seconds": 5.54,
+    "peak_rss_mb": 675,
+    "token_recall": 0.8552,
+    "token_precision": 0.9254,
+    "number_recall": 0.25
+  },
+  {
+    "doc": "RFP-BOB",
+    "page": 21,
+    "seconds": 4.25,
+    "peak_rss_mb": 593,
+    "token_recall": 1.0,
+    "token_precision": 0.9724,
+    "number_recall": 1.0
+  },
+  {
+    "doc": "RFP-BOB",
+    "page": 27,
+    "seconds": 4.07,
+    "peak_rss_mb": 687,
+    "token_recall": 1.0,
+    "token_precision": 0.9668,
+    "number_recall": 1.0
+  },
+  {
+    "doc": "RFP-BOB",
+    "page": 33,
+    "seconds": 4.86,
+    "peak_rss_mb": 749,
+    "token_recall": 0.995,
+    "token_precision": 0.9778,
+    "number_recall": 1.0
+  },
+  {
+    "doc": "RFP-BOB",
+    "page": 76,
+    "seconds": 4.16,
+    "peak_rss_mb": 751,
+    "token_recall": 0.9929,
+    "token_precision": 0.9656,
+    "number_recall": 1.0
+  },
+  {
+    "doc": "RFP-BOB",
+    "page": 77,
+    "seconds": 4.32,
+    "peak_rss_mb": 751,
+    "token_recall": 0.9969,
+    "token_precision": 0.9725,
+    "number_recall": 1.0
+  },
+  {
+    "doc": "RFP-BOB",
+    "page": 78,
+    "seconds": 3.69,
+    "peak_rss_mb": 751,
+    "token_recall": 1.0,
+    "token_precision": 0.9571,
+    "number_recall": 1.0
+  },
+  {
+    "doc": "RFP-BOB",
+    "page": 79,
+    "seconds": 4.21,
+    "peak_rss_mb": 634,
+    "token_recall": 0.9851,
+    "token_precision": 0.9601,
+    "number_recall": 1.0
+  },
+  {
+    "doc": "RFP-BOB",
+    "page": 80,
+    "seconds": 3.09,
+    "peak_rss_mb": 634,
+    "token_recall": 1.0,
+    "token_precision": 0.8857,
+    "number_recall": 1.0
+  },
+  {
+    "doc": "GEM-SIDBI",
+    "page": 1,
+    "seconds": 3.78,
+    "peak_rss_mb": 891
+  },
+  {
+    "doc": "GEM-SIDBI",
+    "page": 2,
+    "seconds": 3.74,
+    "peak_rss_mb": 1010
+  },
+  {
+    "doc": "GEM-SIDBI",
+    "page": 3,
+    "seconds": 6.24,
+    "peak_rss_mb": 964
+  },
+  {
+    "doc": "GEM-SIDBI",
+    "page": 4,
+    "seconds": 3.9,
+    "peak_rss_mb": 1011
+  },
+  {
+    "doc": "GEM-SIDBI",
+    "page": 5,
+    "seconds": 5.47,
+    "peak_rss_mb": 893
+  },
+  {
+    "doc": "GEM-SIDBI",
+    "page": 6,
+    "seconds": 6.74,
+    "peak_rss_mb": 940
+  },
+  {
+    "doc": "GEM-SIDBI",
+    "page": 7,
+    "seconds": 3.27,
+    "peak_rss_mb": 1010
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "method": "pdfplumber text inside each evidence bbox (+2 pt) must contain the shown value",
+  "results": {
+    "bid_number": true,
+    "dated": true,
+    "bid_end": true,
+    "bid_opening": true,
+    "offer_validity_days": true,
+    "ministry": true,
+    "department": true,
+    "organisation": true,
+    "office": true,
+    "item_category": true,
+    "contract_period": true,
+    "min_avg_turnover": true,
+    "past_experience_years": true,
+    "mse_relaxation": true,
+    "startup_relaxation": true,
+    "emd_amount": true,
+    "epbg_percent": true
+  },
+  "on_text": "17/17"
+}

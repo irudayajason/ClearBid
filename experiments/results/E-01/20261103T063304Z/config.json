@@ -1,0 +1,34 @@
+{
+  "ranges": [
+    [
+      "RFP-BOB",
+      [
+        21,
+        33
+      ]
+    ],
+    [
+      "RFP-BOB",
+      [
+        76,
+        80
+      ]
+    ],
+    [
+      "PREBID-BOB",
+      [
+        1,
+        5
+      ]
+    ],
+    [
+      "GEM-BOB",
+      [
+        1,
+        7
+      ]
+    ]
+  ],
+  "candidate": "pdfplumber",
+  "full": false
+}

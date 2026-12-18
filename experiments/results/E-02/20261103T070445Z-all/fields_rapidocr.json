@@ -1,0 +1,46 @@
+{
+  "GEM-BOB": {
+    "ocr": {
+      "bid_number": "GEM/2026/B/7721392",
+      "bid_end": "20-07-2026 15:00:00",
+      "bid_opening": "not_stated",
+      "bid_offer_validity_days": "not_stated",
+      "min_avg_turnover_lakh": "1200",
+      "mse_relaxation": "No",
+      "emd_amount": "10000000",
+      "epbg_percent": "5.00"
+    },
+    "text_layer_reference": {
+      "bid_number": "GEM/2026/B/7721392",
+      "bid_end": "20-07-2026 15:00:00",
+      "bid_opening": "not_stated",
+      "bid_offer_validity_days": "180",
+      "min_avg_turnover_lakh": "1200",
+      "mse_relaxation": "No",
+      "emd_amount": "10000000",
+      "epbg_percent": "5.00"
+    },
+    "key_field_accuracy": 0.8571,
+    "fields_compared": [
+      "bid_number",
+      "bid_end",
+      "bid_offer_validity_days",
+      "min_avg_turnover_lakh",
+      "mse_relaxation",
+      "emd_amount",
+      "epbg_percent"
+    ]
+  },
+  "GEM-SIDBI": {
+    "ocr": {
+      "bid_number": "GEM/2026/B/7826646",
+      "bid_end": "28-08-2026 11:00:00",
+      "bid_opening": "not_stated",
+      "bid_offer_validity_days": "not_stated",
+      "min_avg_turnover_lakh": "2400",
+      "mse_relaxation": "not_stated",
+      "emd_amount": "620000",
+      "epbg_percent": "5.00"
+    }
+  }
+}

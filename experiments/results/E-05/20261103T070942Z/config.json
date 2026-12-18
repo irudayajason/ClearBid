@@ -1,0 +1,25 @@
+{
+  "obligation_regex": "\\b(shall|must|should|mandatory|required to)\\b",
+  "chunk_chars": 1500,
+  "queries": {
+    "eligibility": "eligibility criteria pre-qualification bidder must have turnover experience",
+    "emd": "earnest money deposit bid security amount exemption",
+    "scope": "scope of work bidder shall implement deliver integrate",
+    "technical": "technical requirements solution shall support functionality",
+    "commercial": "payment terms commercial price milestones",
+    "proof": "documentary proof certificate copy to be submitted",
+    "submission": "bid submission documents format signed sealed deadline",
+    "scoring": "evaluation scoring marks technical score",
+    "legal": "penalty liquidated damages termination liability indemnity",
+    "metadata": "bid due date opening date validity period",
+    "bom": "bill of material licenses hardware quantity",
+    "other": "service provider obligations confidentiality security compliance"
+  },
+  "ks": [
+    5,
+    10,
+    20
+  ],
+  "window_chars": 6000,
+  "overlap": 0.15
+}

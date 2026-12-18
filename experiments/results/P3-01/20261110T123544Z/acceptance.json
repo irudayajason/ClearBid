@@ -1,0 +1,183 @@
+{
+  "tender_id": "f7585d5c-c772-4e6a-a24a-3ce133fb2903",
+  "jobs": [
+    [
+      "succeeded",
+      "download"
+    ],
+    [
+      "succeeded",
+      "download"
+    ],
+    [
+      "succeeded",
+      "parse"
+    ],
+    [
+      "succeeded",
+      "parse"
+    ]
+  ],
+  "documents": {
+    "GEM-BOB": {
+      "coverage": {
+        "document_version_id": "a5bee89e-09d6-4d54-99f6-1d84078b2d12",
+        "parser": {
+          "name": "docling",
+          "version": "2.145.0"
+        },
+        "pages_ok": 7,
+        "pages_total": 7,
+        "failed_pages": [],
+        "no_text_pages": [],
+        "fallback_pages": [
+          1,
+          2,
+          3,
+          5,
+          7
+        ],
+        "parsed_at": "2026-11-10T12:26:07.768628+00:00"
+      },
+      "cdr_status": 200,
+      "schema_errors": 0,
+      "parser": {
+        "name": "docling",
+        "version": "2.145.0",
+        "config_hash": "9b92a52dbdd711fe"
+      },
+      "every_page_listed": true
+    },
+    "GEM-SIDBI": {
+      "coverage": {
+        "document_version_id": "035905af-2a72-40c0-bbd0-0e5144824dbf",
+        "parser": {
+          "name": "docling",
+          "version": "0.11.10"
+        },
+        "pages_ok": 0,
+        "pages_total": 7,
+        "failed_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "no_text_pages": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "fallback_pages": [],
+        "parsed_at": "2026-11-10T12:27:01.851342+00:00"
+      },
+      "cdr_status": 200,
+      "schema_errors": 0,
+      "parser": {
+        "name": "docling",
+        "version": "0.11.10",
+        "config_hash": "9b92a52dbdd711fe"
+      },
+      "every_page_listed": true
+    },
+    "RFP-BOB": {
+      "coverage": {
+        "document_version_id": "a3a71337-a071-4935-a445-51a9bdef1a85",
+        "parser": {
+          "name": "docling",
+          "version": "2.145.0"
+        },
+        "pages_ok": 214,
+        "pages_total": 214,
+        "failed_pages": [],
+        "no_text_pages": [],
+        "fallback_pages": [
+          4,
+          5,
+          6,
+          70,
+          75,
+          80,
+          86,
+          121,
+          171,
+          205,
+          212
+        ],
+        "parsed_at": "2026-11-10T12:30:10.691811+00:00"
+      },
+      "cdr_status": 200,
+      "schema_errors": 0,
+      "parser": {
+        "name": "docling",
+        "version": "2.145.0",
+        "config_hash": "9b92a52dbdd711fe"
+      },
+      "every_page_listed": true,
+      "guarded_page_recall": {
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0,
+        "70": 1.0,
+        "80": 1.0
+      },
+      "table_a_serials": 90,
+      "marks": {
+        "criteria_marks": {
+          "1": 1,
+          "2": 2,
+          "3": 3,
+          "4": 4,
+          "5": 5,
+          "6": 6,
+          "7": 5
+        },
+        "stated_total": 0,
+        "sum": 26,
+        "consistent": false
+      }
+    },
+    "PREBID-BOB": {
+      "coverage": {
+        "document_version_id": "8e28a296-c297-4765-a4c2-e14f68ed14d9",
+        "parser": {
+          "name": "docling",
+          "version": "2.145.0"
+        },
+        "pages_ok": 90,
+        "pages_total": 90,
+        "failed_pages": [],
+        "no_text_pages": [],
+        "fallback_pages": [
+          10,
+          17,
+          43,
+          61
+        ],
+        "parsed_at": "2026-11-10T12:35:04.293586+00:00"
+      },
+      "cdr_status": 200,
+      "schema_errors": 0,
+      "parser": {
+        "name": "docling",
+        "version": "2.145.0",
+        "config_hash": "9b92a52dbdd711fe"
+      },
+      "every_page_listed": true
+    }
+  },
+  "acceptance": {
+    "1_cdr_stored_for_each": true,
+    "2_every_page_listed": true,
+    "3_guarded_pages_recall_ge_0.8": true,
+    "4_sidbi_reported_no_text": true,
+    "5_table_a_90_and_marks_100": false
+  }
+}

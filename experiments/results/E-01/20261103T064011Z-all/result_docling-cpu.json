@@ -1,0 +1,160 @@
+[
+  {
+    "candidate": "docling-cpu",
+    "doc": "RFP-BOB",
+    "pages": [
+      21,
+      33
+    ],
+    "resources": {
+      "seconds": 369.31,
+      "peak_rss_mb": 2444,
+      "vram_before_mb": 326,
+      "peak_vram_used_mb": 343,
+      "max_gpu_temp_c": 43,
+      "mean_gpu_util_pct": 3.0,
+      "gpu_samples": 769,
+      "nvml_errors": 462
+    },
+    "seconds_per_page": 28.409,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.9151,
+    "token_precision": 0.9949,
+    "blocks": 50,
+    "tables": 2,
+    "multi_page_tables": 2,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 0.6486,
+    "merged_word_cells": 1,
+    "merged_word_examples": [
+      "Does the solution classify data at database/table/column/file/document level?"
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null,
+    "table_a_serials_found": 90,
+    "table_a_missing": [],
+    "marks": {
+      "criteria_marks": {
+        "1": 15,
+        "2": 10,
+        "3": 15,
+        "4": 30,
+        "5": 5,
+        "6": 20,
+        "7": 5
+      },
+      "stated_total": 100,
+      "sum": 100,
+      "consistent": true
+    }
+  },
+  {
+    "candidate": "docling-cpu",
+    "doc": "RFP-BOB",
+    "pages": [
+      76,
+      80
+    ],
+    "resources": {
+      "seconds": 26.64,
+      "peak_rss_mb": 3233,
+      "vram_before_mb": 221,
+      "peak_vram_used_mb": 221,
+      "max_gpu_temp_c": 42,
+      "mean_gpu_util_pct": null,
+      "gpu_samples": 0,
+      "nvml_errors": 91
+    },
+    "seconds_per_page": 5.328,
+    "page_coverage": 0.8,
+    "failed_pages": [],
+    "token_recall": 0.708,
+    "token_precision": 0.7765,
+    "blocks": 14,
+    "tables": 1,
+    "multi_page_tables": 1,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 0.5556,
+    "merged_word_cells": 1,
+    "merged_word_examples": [
+      "The Bidder to give an undertaking that they will enable Integration capability and complete the integration process whenever the National Consent Management Portal Framework is made live by Government without any additional cost to bank. (Ref. Business Requirements Documents issued by NeGD a division under MEITY on April 15, 2025, available on https://msh.meity.gov.in/whatsnew/ Business Requirement Document for Consent Management)."
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  },
+  {
+    "candidate": "docling-cpu",
+    "doc": "PREBID-BOB",
+    "pages": [
+      1,
+      5
+    ],
+    "resources": {
+      "seconds": 45.06,
+      "peak_rss_mb": 3109,
+      "vram_before_mb": 251,
+      "peak_vram_used_mb": 251,
+      "max_gpu_temp_c": 42,
+      "mean_gpu_util_pct": 0.0,
+      "gpu_samples": 26,
+      "nvml_errors": 130
+    },
+    "seconds_per_page": 9.012,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.8487,
+    "token_precision": 0.5443,
+    "blocks": 5,
+    "tables": 1,
+    "multi_page_tables": 1,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": null,
+    "merged_word_cells": 2,
+    "merged_word_examples": [
+      "4. The Bidder to give an undertaking that they will enable Integration capability and complete the integration process whenever the National Consent Management Portal Framework is made live by Government without any additional cost to bank. (Ref. Business Requirements Documents issued by NeGD a division under MEITY on April 15, 2025, available on https://msh.meity.gov.in/whatsnew/ Business Requirement Document for Consent Management). The Bidder and OEM to give an undertaking that they will enable Integration capability and complete the integration process whenever the National Consent Management Portal Framework is made live by Government without any additional cost to bank. (Ref. Business Requirements Documents issued by NeGD a division under MEITY on April 15, 2025, available on https://msh.meity.gov.in/whatsnew/ Business Requirement Document for Consent Management).",
+      "4. The Bidder to give an undertaking that they will enable Integration capability and complete the integration process whenever the National Consent Management Portal Framework is made live by Government without any additional cost to bank. (Ref. Business Requirements Documents issued by NeGD a division under MEITY on April 15, 2025, available on https://msh.meity.gov.in/whatsnew/ Business Requirement Document for Consent Management). The Bidder and OEM to give an undertaking that they will enable Integration capability and complete the integration process whenever the National Consent Management Portal Framework is made live by Government without any additional cost to bank. (Ref. Business Requirements Documents issued by NeGD a division under MEITY on April 15, 2025, available on https://msh.meity.gov.in/whatsnew/ Business Requirement Document for Consent Management)."
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  },
+  {
+    "candidate": "docling-cpu",
+    "doc": "GEM-BOB",
+    "pages": [
+      1,
+      7
+    ],
+    "resources": {
+      "seconds": 29.56,
+      "peak_rss_mb": 3210,
+      "vram_before_mb": 221,
+      "peak_vram_used_mb": 221,
+      "max_gpu_temp_c": 42,
+      "mean_gpu_util_pct": null,
+      "gpu_samples": 0,
+      "nvml_errors": 102
+    },
+    "seconds_per_page": 4.222,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.6624,
+    "token_precision": 0.9372,
+    "blocks": 86,
+    "tables": 5,
+    "multi_page_tables": 1,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 0.9747,
+    "merged_word_cells": 2,
+    "merged_word_examples": [
+      "HOD Email id :prakash.kumarsingh@bankofbaroda.co.in Buyer Email id: satish.tirkey@bankofbaroda.bank.in",
+      "HOD Email id :prakash.kumarsingh@bankofbaroda.co.in Buyer Email id: satish.tirkey@bankofbaroda.bank.in"
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  }
+]

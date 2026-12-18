@@ -1,0 +1,7 @@
+W1110 18:21:33.885000 22564 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/770 [00:00<?, ?it/s]Loading weights:  20%|█▉        | 152/770 [00:00<00:00, 1438.36it/s]Loading weights:  38%|███▊      | 296/770 [00:00<00:00, 498.49it/s] Loading weights:  55%|█████▌    | 426/770 [00:00<00:00, 672.94it/s]Loading weights:  70%|███████   | 539/770 [00:00<00:00, 780.49it/s]Loading weights: 100%|██████████| 770/770 [00:00<00:00, 934.42it/s]
+job succeeded
+Loading weights:   0%|          | 0/770 [00:00<?, ?it/s]Loading weights:  36%|███▋      | 280/770 [00:00<00:00, 2790.32it/s]Loading weights:  73%|███████▎  | 560/770 [00:00<00:00, 2284.23it/s]Loading weights: 100%|██████████| 770/770 [00:00<00:00, 2972.68it/s]
+W1110 18:24:25.687000 21416 .venv\Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/770 [00:00<?, ?it/s]Loading weights:  44%|████▍     | 338/770 [00:00<00:00, 3348.53it/s]Loading weights: 100%|██████████| 770/770 [00:00<00:00, 4364.45it/s]
+job succeeded

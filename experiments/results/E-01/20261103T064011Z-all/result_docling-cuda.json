@@ -1,0 +1,194 @@
+[
+  {
+    "candidate": "docling-cuda",
+    "doc": "RFP-BOB",
+    "pages": [
+      21,
+      33
+    ],
+    "resources": {
+      "seconds": 100.69,
+      "peak_rss_mb": 2359,
+      "vram_before_mb": 221,
+      "peak_vram_used_mb": 1634,
+      "max_gpu_temp_c": 46,
+      "mean_gpu_util_pct": 14.5,
+      "gpu_samples": 202,
+      "nvml_errors": 126
+    },
+    "seconds_per_page": 7.745,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.9151,
+    "token_precision": 0.9949,
+    "blocks": 50,
+    "tables": 2,
+    "multi_page_tables": 2,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 0.6486,
+    "merged_word_cells": 1,
+    "merged_word_examples": [
+      "Does the solution classify data at database/table/column/file/document level?"
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null,
+    "table_a_serials_found": 90,
+    "table_a_missing": [],
+    "marks": {
+      "criteria_marks": {
+        "1": 15,
+        "2": 10,
+        "3": 15,
+        "4": 30,
+        "5": 5,
+        "6": 20,
+        "7": 5
+      },
+      "stated_total": 100,
+      "sum": 100,
+      "consistent": true
+    }
+  },
+  {
+    "candidate": "docling-cuda",
+    "doc": "RFP-BOB",
+    "pages": [
+      76,
+      80
+    ],
+    "resources": {
+      "seconds": 2.45,
+      "peak_rss_mb": 3129,
+      "vram_before_mb": 1679,
+      "peak_vram_used_mb": 1679,
+      "max_gpu_temp_c": 51,
+      "mean_gpu_util_pct": 40.2,
+      "gpu_samples": 8,
+      "nvml_errors": 0
+    },
+    "seconds_per_page": 0.489,
+    "page_coverage": 0.8,
+    "failed_pages": [],
+    "token_recall": 0.708,
+    "token_precision": 0.7765,
+    "blocks": 14,
+    "tables": 1,
+    "multi_page_tables": 1,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 0.5556,
+    "merged_word_cells": 1,
+    "merged_word_examples": [
+      "The Bidder to give an undertaking that they will enable Integration capability and complete the integration process whenever the National Consent Management Portal Framework is made live by Government without any additional cost to bank. (Ref. Business Requirements Documents issued by NeGD a division under MEITY on April 15, 2025, available on https://msh.meity.gov.in/whatsnew/ Business Requirement Document for Consent Management)."
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  },
+  {
+    "candidate": "docling-cuda",
+    "doc": "PREBID-BOB",
+    "pages": [
+      1,
+      5
+    ],
+    "resources": {
+      "seconds": 4.32,
+      "peak_rss_mb": 2980,
+      "vram_before_mb": 1679,
+      "peak_vram_used_mb": 1679,
+      "max_gpu_temp_c": 53,
+      "mean_gpu_util_pct": 23.0,
+      "gpu_samples": 17,
+      "nvml_errors": 0
+    },
+    "seconds_per_page": 0.865,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.8487,
+    "token_precision": 0.5443,
+    "blocks": 5,
+    "tables": 1,
+    "multi_page_tables": 1,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": null,
+    "merged_word_cells": 2,
+    "merged_word_examples": [
+      "4. The Bidder to give an undertaking that they will enable Integration capability and complete the integration process whenever the National Consent Management Portal Framework is made live by Government without any additional cost to bank. (Ref. Business Requirements Documents issued by NeGD a division under MEITY on April 15, 2025, available on https://msh.meity.gov.in/whatsnew/ Business Requirement Document for Consent Management). The Bidder and OEM to give an undertaking that they will enable Integration capability and complete the integration process whenever the National Consent Management Portal Framework is made live by Government without any additional cost to bank. (Ref. Business Requirements Documents issued by NeGD a division under MEITY on April 15, 2025, available on https://msh.meity.gov.in/whatsnew/ Business Requirement Document for Consent Management).",
+      "4. The Bidder to give an undertaking that they will enable Integration capability and complete the integration process whenever the National Consent Management Portal Framework is made live by Government without any additional cost to bank. (Ref. Business Requirements Documents issued by NeGD a division under MEITY on April 15, 2025, available on https://msh.meity.gov.in/whatsnew/ Business Requirement Document for Consent Management). The Bidder and OEM to give an undertaking that they will enable Integration capability and complete the integration process whenever the National Consent Management Portal Framework is made live by Government without any additional cost to bank. (Ref. Business Requirements Documents issued by NeGD a division under MEITY on April 15, 2025, available on https://msh.meity.gov.in/whatsnew/ Business Requirement Document for Consent Management)."
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  },
+  {
+    "candidate": "docling-cuda",
+    "doc": "GEM-BOB",
+    "pages": [
+      1,
+      7
+    ],
+    "resources": {
+      "seconds": 2.6,
+      "peak_rss_mb": 3058,
+      "vram_before_mb": 1679,
+      "peak_vram_used_mb": 1679,
+      "max_gpu_temp_c": 53,
+      "mean_gpu_util_pct": 24.4,
+      "gpu_samples": 10,
+      "nvml_errors": 0
+    },
+    "seconds_per_page": 0.372,
+    "page_coverage": 1.0,
+    "failed_pages": [],
+    "token_recall": 0.6624,
+    "token_precision": 0.9372,
+    "blocks": 86,
+    "tables": 5,
+    "multi_page_tables": 1,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 0.9747,
+    "merged_word_cells": 2,
+    "merged_word_examples": [
+      "HOD Email id :prakash.kumarsingh@bankofbaroda.co.in Buyer Email id: satish.tirkey@bankofbaroda.bank.in",
+      "HOD Email id :prakash.kumarsingh@bankofbaroda.co.in Buyer Email id: satish.tirkey@bankofbaroda.bank.in"
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  },
+  {
+    "candidate": "docling-cuda",
+    "doc": "RFP-BOB",
+    "pages": "all",
+    "resources": {
+      "seconds": 33.56,
+      "peak_rss_mb": 4972,
+      "vram_before_mb": 1679,
+      "peak_vram_used_mb": 1679,
+      "max_gpu_temp_c": 64,
+      "mean_gpu_util_pct": 48.4,
+      "gpu_samples": 118,
+      "nvml_errors": 0
+    },
+    "seconds_per_page": 0.157,
+    "page_coverage": 0.981,
+    "failed_pages": [],
+    "token_recall": 0.8683,
+    "token_precision": 0.9736,
+    "blocks": 3095,
+    "tables": 13,
+    "multi_page_tables": 6,
+    "bbox_share": 1.0,
+    "bbox_inside_page": 1.0,
+    "order_rate": 0.9531,
+    "merged_word_cells": 7,
+    "merged_word_examples": [
+      "Mr. Satish Tirkey, Contact Details - Ph.: 022-6917-4112 / 4124, Email: rfp.it.procurement@bankofbaroda.co.in Postal Address: The Chief Manager (IT Procurement), Bank of Baroda, Dena Bhavan, Ground Floor, A-Wing, Patel Estate Road, Vaishali Nagar, Jogeshwari (West), Mumbai Maharashtra - 400102.",
+      "o Pre bid meeting will be held online through Bank's Online Meeting Platform (i.e. Microsoft Teams) on 06th July 2026 at 03:00 P.M. o Bidder to submit a maximum of -2- participant's names, contact numbers, designations and e-mail IDs on rfp.it.procurement@bankofbaroda.com in advance before pre-bid meeting along with pre-bid clarification. o Bidder representatives will have to click the link below to join the Pre-bid meeting: o https://teams.microsoft.com/meet/44547115157947?p=4DM3 GXU5WJ9pUqAc05 o Meeting ID: 445 471 151 579 47 o Passcode: CD2Pz33A",
+      "o Pre bid meeting will be held online through Bank's Online Meeting Platform (i.e. Microsoft Teams) on 06th July 2026 at 03:00 P.M. o Bidder to submit a maximum of -2- participant's names, contact numbers, designations and e-mail IDs on rfp.it.procurement@bankofbaroda.com in advance before pre-bid meeting along with pre-bid clarification. o Bidder representatives will have to click the link below to join the Pre-bid meeting: o https://teams.microsoft.com/meet/44547115157947?p=4DM3 GXU5WJ9pUqAc05 o Meeting ID: 445 471 151 579 47 o Passcode: CD2Pz33A"
+    ],
+    "cdr_schema_errors": 0,
+    "cdr_schema_first_error": null
+  }
+]

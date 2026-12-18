@@ -1,0 +1,4 @@
+gemma4:e4b base=52MiB loaded=4508MiB ollama_ps(size,vram)=[(350, 350)]
+qwen3.5:9b base=52MiB loaded=4362MiB ollama_ps(size,vram)=[(6102, 3329)]
+granite4.1:8b base=52MiB loaded=4098MiB ollama_ps(size,vram)=[(6544, 3949)]
+phi4-mini base=52MiB loaded=3622MiB ollama_ps(size,vram)=[(3472, 3472)]
