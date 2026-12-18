@@ -1,0 +1,68 @@
+Requirement ID,Title,Priority,Release,Classification,Design component,Implementation module,Owner,Test case IDs,Test execution result,Acceptance status
+FR-01,Tender Package Intake,Must,R1,Clarification from meeting,Tender Workspace,apps/api/tenders; apps/web/tenders,Mithun,TC-FR-01-P TC-FR-01-N,Not run,Not accepted
+FR-02,Document Processing,Must,R1,SRS-derived,Document Intelligence,intelligence/docintel,Darshan,TC-FR-02-P TC-FR-02-N,Not run,Not accepted
+FR-03,Document Structure Preservation,Must,R1,SRS-derived,Document Intelligence,intelligence/docintel,Darshan,TC-FR-03-P TC-FR-03-N,Not run,Not accepted
+FR-04,Tender Metadata Extraction,Must,R1,SRS-derived,Structured Extractors,intelligence/docintel/structured,Darshan,TC-FR-04-P TC-FR-04-N,Not run,Not accepted
+FR-05,Eligibility Extraction,Must,R1,Confirmed stakeholder requirement,Extraction Engine,intelligence/aiengine/extract,Nahyan,TC-FR-05-P TC-FR-05-N,Not run,Not accepted
+FR-06,Eligibility Evidence,Must,R1,Confirmed stakeholder requirement,Extraction Engine,intelligence/aiengine/extract,Nahyan,TC-FR-06-P TC-FR-06-N,Not run,Not accepted
+FR-07,EMD Extraction,Must,R1,SRS-derived,Extraction Engine,intelligence/aiengine/extract,Nahyan,TC-FR-07-P TC-FR-07-N,Not run,Not accepted
+FR-08,BOM Extraction,Should,R1,SRS-derived,Structured Extractors,intelligence/docintel/structured,Darshan,TC-FR-08-P TC-FR-08-N,Not run,Not accepted
+FR-09,Scope Extraction,Must,R1,SRS-derived,Extraction Engine,intelligence/aiengine/extract,Nahyan,TC-FR-09-P TC-FR-09-N,Not run,Not accepted
+FR-10,Technical Requirement Extraction,Must,R1,SRS-derived,Extraction Engine,intelligence/aiengine/extract,Nahyan,TC-FR-10-P TC-FR-10-N,Not run,Not accepted
+FR-11,Commercial Requirement Extraction,Must,R1,SRS-derived,Extraction Engine,intelligence/aiengine/extract,Nahyan,TC-FR-11-P TC-FR-11-N,Not run,Not accepted
+FR-12,Compliance Item Generation,Must,R1,Confirmed stakeholder requirement,Structured Extractors,intelligence/docintel/structured,Darshan,TC-FR-12-P TC-FR-12-N,Not run,Not accepted
+FR-13,Product Document Upload,Must,R1,SRS-derived,Product Knowledge,apps/api/products; intelligence/aiengine/retrieval,Mithun,TC-FR-13-P TC-FR-13-N,Not run,Not accepted
+FR-14,Compliance Mapping,Must,R1,Confirmed stakeholder requirement,Compliance Engine,intelligence/aiengine/compliance,Nahyan,TC-FR-14-P TC-FR-14-N TC-AI-01 TC-AI-02,Not run,Not accepted
+FR-15,Evidence Mapping,Must,R1,Confirmed stakeholder requirement,Evidence Layer,intelligence/aiengine/evidence,Nahyan,TC-FR-15-P TC-FR-15-N TC-AI-03,Not run,Not accepted
+FR-16,Human Review,Must,R1,Confirmed stakeholder requirement,Review Workspace,apps/web/review; apps/api/review,Jason,TC-FR-16-P TC-FR-16-N,Not run,Not accepted
+FR-17,Database Storage,Must,R1,SRS-derived,Platform Core,apps/api/core,Mithun,TC-FR-17-P TC-FR-17-N TC-REC-04,Not run,Not accepted
+FR-18,Tender Tracking,Must,R1,Confirmed stakeholder requirement,Tender Workspace,apps/web/tracker; apps/api/tenders,Jason,TC-FR-18-P TC-FR-18-N,Not run,Not accepted
+FR-19,Multi-User Access,Must,R1,SRS-derived,Identity,apps/api/identity,Mithun,TC-FR-19-P TC-FR-19-N TC-SEC-04,Not run,Not accepted
+FR-20,Task Assignment,Must,R1,Clarification from meeting,Workflow,apps/api/workflow; apps/web/tasks,Mithun,TC-FR-20-P TC-FR-20-N,Not run,Not accepted
+FR-21,Historical Data,Should,R1,SRS-derived,Platform Core,apps/api/tenders,Mithun,TC-FR-21-P TC-FR-21-N,Not run,Not accepted
+FR-22,Document Version Control,Must,R1,Confirmed stakeholder requirement,Tender Workspace,apps/api/documents,Mithun,TC-FR-22-P TC-FR-22-N TC-WF-02,Not run,Not accepted
+FR-23,OCR and No-Text Page Routing,Must,R1,Sample-derived observation,Document Intelligence,intelligence/docintel/ocr,Darshan,TC-FR-23-P TC-FR-23-N,Not run,Not accepted
+FR-24,Conflict Detection,Must,R1,Sample-derived observation,Reconciliation,intelligence/aiengine/reconcile,Nahyan,TC-FR-24-P TC-FR-24-N TC-AI-04,Not run,Not accepted
+FR-25,Conflict Resolution,Must,R1,Proposed improvement,Review Workspace,apps/web/review; apps/api/review,Jason,TC-FR-25-P TC-FR-25-N,Not run,Not accepted
+FR-26,Company Evidence Repository,Must,R1,Confirmed stakeholder requirement,Product Knowledge,apps/web/company; apps/api/company,Jason,TC-FR-26-P TC-FR-26-N,Not run,Not accepted
+FR-27,Eligibility Self-Assessment,Must,R1,Confirmed stakeholder requirement,Rules Engine,intelligence/aiengine/rules,Nahyan,TC-FR-27-P TC-FR-27-N,Not run,Not accepted
+FR-28,Go/No-Go Brief,Must,R1,Confirmed stakeholder requirement,Decision Support,apps/web/decision; apps/api/workflow,Jason,TC-FR-28-P TC-FR-28-N TC-WF-01,Not run,Not accepted
+FR-29,Scoring and QCBS Calculation,Should,R1,Confirmed stakeholder requirement,Rules Engine,intelligence/aiengine/rules,Nahyan,TC-FR-29-P TC-FR-29-N TC-AI-05,Not run,Not accepted
+FR-30,Compliance Sheet Export,Must,R1,Confirmed stakeholder requirement,Output Generation,apps/api/exports,Mithun,TC-FR-30-P TC-FR-30-N TC-WF-03,Not run,Not accepted
+FR-31,Required Document Checklist,Must,R1,Confirmed stakeholder requirement,Structured Extractors,intelligence/docintel/structured; apps/api/workflow,Darshan,TC-FR-31-P TC-FR-31-N,Not run,Not accepted
+FR-32,Annexure Progress Tracker,Must,R1,Confirmed stakeholder requirement,Workflow,apps/web/tracker,Jason,TC-FR-32-P TC-FR-32-N,Not run,Not accepted
+FR-33,Annexure Split and Naming,Should,R2,Confirmed stakeholder requirement,Output Generation,intelligence/docintel/annexures,Darshan,TC-FR-33-P TC-FR-33-N,Not run,Not accepted
+FR-34,Annexure Auto-Fill,Should,R2,Confirmed stakeholder requirement,Output Generation,intelligence/aiengine/autofill,Nahyan,TC-FR-34-P TC-FR-34-N,Not run,Not accepted
+FR-35,Pre-Bid Query Drafts,Should,R2,Confirmed stakeholder requirement,Decision Support,intelligence/aiengine/prebid,Nahyan,TC-FR-35-P TC-FR-35-N,Not run,Not accepted
+FR-36,Reminders and Escalation Alerts,Should,R2,Clarification from meeting,Workflow,apps/api/workflow,Mithun,TC-FR-36-P TC-FR-36-N,Not run,Not accepted
+FR-37,OEM Confirmation Record,Should,R1,Confirmed stakeholder requirement,Review Workspace,apps/api/review,Mithun,TC-FR-37-P TC-FR-37-N,Not run,Not accepted
+FR-38,Deadline and Extension Management,Must,R1,Confirmed stakeholder requirement,Tender Workspace,apps/web/tracker; apps/api/tenders,Jason,TC-FR-38-P TC-FR-38-N,Not run,Not accepted
+FR-39,Pausable Resumable Processing,Must,R1,Confirmed stakeholder requirement,Job Orchestration,intelligence/worker,Darshan,TC-FR-39-P TC-FR-39-N TC-REC-01,Not run,Not accepted
+FR-40,Structured Export,Should,R1,Confirmed stakeholder requirement,Output Generation,apps/api/exports,Mithun,TC-FR-40-P TC-FR-40-N,Not run,Not accepted
+FR-41,Figure Handling,Should,R1,Clarification from meeting,Review Workspace,apps/web/review,Jason,TC-FR-41-P TC-FR-41-N,Not run,Not accepted
+FR-42,Audit History,Must,R1,SRS-derived,Audit,apps/api/audit,Mithun,TC-FR-42-P TC-FR-42-N TC-SEC-06,Not run,Not accepted
+FR-43,Verified Feedback Capture,Must,R1,Confirmed stakeholder requirement,Learning,apps/api/review,Mithun,TC-FR-43-P TC-FR-43-N TC-AI-07,Not run,Not accepted
+FR-44,Evaluation Dataset Promotion,Should,R2,Proposed improvement,Learning,eval,Nahyan,TC-FR-44-P TC-FR-44-N,Not run,Not accepted
+FR-45,Intelligence Pack Versioning,Must,R1,Proposed improvement,Learning,intelligence/aiengine/packs,Nahyan,TC-FR-45-P TC-FR-45-N TC-AI-06,Not run,Not accepted
+FR-46,Historical Clause Memory,Could,R3,Confirmed stakeholder requirement,Learning,intelligence/aiengine/retrieval,Nahyan,TC-FR-46-P TC-FR-46-N,Not run,Not accepted
+FR-47,Section Pattern Analysis,Could,R3,Confirmed stakeholder requirement,Learning,eval/analysis,Darshan,TC-FR-47-P TC-FR-47-N,Not run,Not accepted
+FR-48,Management Reports,Could,R2,SRS-derived,Tender Workspace,apps/web/reports,Jason,TC-FR-48-P TC-FR-48-N,Not run,Not accepted
+FR-49,OEM External Access,Could,R3,Proposed improvement,Identity,apps/api/identity,Mithun,TC-FR-49-P TC-FR-49-N,Not run,Not accepted
+FR-50,Job Orchestration and Monitoring,Must,R1,Proposed improvement,Job Orchestration,apps/api/jobs,Mithun,TC-FR-50-P TC-FR-50-N TC-REC-02,Not run,Not accepted
+NFR-01,Accuracy,Must,R1,SRS-derived,Cross-cutting,Cross-cutting,Nahyan,TC-NFR-01,Not run,Not accepted
+NFR-02,Completeness,Must,R1,SRS-derived,Cross-cutting,Cross-cutting,Nahyan,TC-NFR-02,Not run,Not accepted
+NFR-03,Performance,Must,R1,SRS-derived,Cross-cutting,Cross-cutting,Darshan,TC-NFR-03,Not run,Not accepted
+NFR-04,Cost Efficiency,Must,R1,SRS-derived,Cross-cutting,Cross-cutting,Nahyan,TC-NFR-04,Not run,Not accepted
+NFR-05,Scalability,Must,R1,SRS-derived,Cross-cutting,Cross-cutting,Mithun,TC-NFR-05,Not run,Not accepted
+NFR-06,Reliability,Must,R1,SRS-derived,Cross-cutting,Cross-cutting,Mithun,TC-NFR-06,Not run,Not accepted
+NFR-07,Security,Must,R1,SRS-derived,Cross-cutting,Cross-cutting,Mithun,TC-NFR-07 TC-SEC-01 TC-SEC-02 TC-SEC-03,Not run,Not accepted
+NFR-08,Auditability,Must,R1,SRS-derived,Cross-cutting,Cross-cutting,Mithun,TC-NFR-08,Not run,Not accepted
+NFR-09,Usability,Must,R1,SRS-derived,Cross-cutting,Cross-cutting,Jason,TC-NFR-09,Not run,Not accepted
+NFR-10,Evidence Integrity,Must,R1,Proposed improvement,Cross-cutting,Cross-cutting,Nahyan,TC-NFR-10,Not run,Not accepted
+NFR-11,Safe Abstention,Must,R1,Proposed improvement,Cross-cutting,Cross-cutting,Nahyan,TC-NFR-11,Not run,Not accepted
+NFR-12,Recoverability,Must,R1,Proposed improvement,Cross-cutting,Cross-cutting,Mithun,TC-NFR-12 TC-REC-03,Not run,Not accepted
+NFR-13,Replaceability,Must,R1,Proposed improvement,Cross-cutting,Cross-cutting,Darshan,TC-NFR-13,Not run,Not accepted
+NFR-14,Data Isolation,Must,R1,Proposed improvement,Cross-cutting,Cross-cutting,Mithun,TC-NFR-14 TC-SEC-05,Not run,Not accepted
+NFR-15,Licensing,Must,R1,Proposed improvement,Cross-cutting,Cross-cutting,Mithun,TC-NFR-15,Not run,Not accepted
+NFR-16,Local Operation,Must,R1,Proposed improvement,Cross-cutting,Cross-cutting,Darshan,TC-NFR-16 TC-SEC-07,Not run,Not accepted
+NFR-17,Reproducibility,Must,R1,Proposed improvement,Cross-cutting,Cross-cutting,Nahyan,TC-NFR-17,Not run,Not accepted
