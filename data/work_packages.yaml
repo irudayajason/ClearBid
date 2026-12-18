@@ -1,0 +1,92 @@
+Jason:
+  team: "Team 1: Application Platform, Product Experience and Workflow"
+  branch: jason
+  objective: "Build the product people actually use: the tender workspace, the evidence-linked review experience, tracker and go/no-go brief, and prove them with end-to-end and usability tests."
+  owns: ["apps/web: all screens", "Evidence viewer with PDF.js highlights", "Requirement, conflict and compliance review experiences", "Tracker, deadlines and annexure progress", "Go/no-go brief", "Company evidence library UI", "Reports (R2)", "Playwright journeys and usability study"]
+  not_owned: ["API implementation, database and migrations (Mithun)", "Parsing (Darshan)", "Extraction, compliance logic and evaluation (Nahyan)"]
+  paths: ["apps/web/", "e2e/"]
+  inputs: "contracts/openapi.yaml; generated TypeScript types; mock API or mock worker; fixtures FX-11 to FX-13"
+  outputs: "Web application, Playwright suite, usability report"
+  deps: "Mithun for API; contract examples for mock data"
+  mocks: "All screens using MSW-style mocks from contracts/examples, then the mock worker. No GPU or real AI is needed."
+  coord: "UI needs not in openapi.yaml; evidence bbox format with Darshan; status names with Nahyan"
+  phases: "P2 shell, P3 review slice, P4 conflicts, P5 compliance table, P6 tracker and brief, P8 usability"
+  decided: "React, TypeScript, Vite, TanStack Query, pdfjs-dist, Playwright (Document 04)"
+  pending: "Component library choice; role matrix; login confirmation (O-07)"
+  accept: ["Reviewer can verify a requirement against a highlighted source in two clicks", "A 90-row compliance table remains smooth with keyboard navigation", "No critical action happens without a confirmation", "All R1 journeys J1 to J4 pass in Playwright", "Keyboard access and contrast checks pass"]
+  unit: ["Formatting of money and dates", "Permission-based rendering", "Highlight coordinate mapping at different zoom levels", "Review reducer and optimistic update rollback"]
+  integ: ["Mock worker through to review UI", "409 conflict shows both values", "Stale banner after addendum"]
+  fixtures: "FX-11 to FX-14"
+  perf: "UI p95 under 500 ms on 500 rows; page jump in evidence viewer under 1 second"
+  artifacts: "apps/web, e2e, screenshots for docs, usability report"
+  docs: "User guide and UI notes"
+  demo: "From a tender with mock results: open a requirement, inspect the highlighted source, correct it, resolve a conflict, assign tasks, view progress, see the go/no-go brief."
+Mithun:
+  team: "Team 1: Application Platform, Product Experience and Workflow"
+  branch: mithun
+  objective: "Build the reliable backbone: domain model, database, API, identity, job orchestration, workflow, audit, exports and operations."
+  owns: ["apps/api: identity, tenders, documents, jobs, review, workflow, company, products, exports, audit", "PostgreSQL schema and migrations", "Mock worker", "CI, Compose, backup and restore", "Security checklist"]
+  not_owned: ["Screens (Jason)", "Parsing and worker runtime (Darshan)", "AI logic (Nahyan)"]
+  paths: ["apps/api/", "deploy/", ".github/ or ci/", "tools/mock_worker/"]
+  inputs: "contracts/; job-result payloads from workers; uploaded files"
+  outputs: "API, migrations, worker endpoints, exports, deployment"
+  deps: "Contract examples; Jason's screen needs"
+  mocks: "Mock worker replays golden results, so the whole platform works with no AI."
+  coord: "Any /worker change with Darshan and Nahyan; openapi changes with Jason"
+  phases: "P0 repo, P2 scaffold, P3 jobs and review, P6 workflow, P7 feedback and pack registry, P8 hardening"
+  decided: "FastAPI, SQLAlchemy, Alembic, PostgreSQL 18, pgvector, lease-based jobs, state machines (ADRs)"
+  pending: "Git host (O-14); retention (O-11); hub machine (O-06); role matrix"
+  accept: ["Migrations upgrade from empty and from prior release", "Every state change has an audit event in the same transaction", "A duplicate job result is idempotent; a stale result gets 409", "Role and RLS tests pass", "Backup restores on a clean machine"]
+  unit: ["State machine transitions and guards", "Permission checks", "Lease expiry", "Hash chain", "Filename safety"]
+  integ: ["Upload to job to result with mock worker", "Concurrent review", "Crash during transaction", "Schemathesis against OpenAPI"]
+  fixtures: "FX-07, FX-11 to FX-14"
+  perf: "20 users and 50 tenders meet NFR-05; list API p95 under 300 ms"
+  artifacts: "API, migrations, compose files, runbooks, security checklist"
+  docs: "Admin guide, runbooks, data dictionary changes"
+  demo: "Install on a clean machine, sign in with different roles, run a mock analysis, kill the mock worker and recover, show audit trail, back up and restore."
+Darshan:
+  team: "Team 2: Document Intelligence and AI Engineering"
+  branch: darshan
+  objective: "Deliver a standalone document-processing subsystem that turns messy tender files into a trustworthy CDR, plus deterministic extractors and the worker runtime."
+  owns: ["intelligence/docintel: triage, parser adapters, OCR, tables, sections, CDR", "Structured extractors: GeM fields, money and dates, table items, checklist", "intelligence/worker: lease loop, checkpoints, runner", "Parser benchmarks and regression", "Annexure split (R2)"]
+  not_owned: ["LLM prompts and compliance logic (Nahyan)", "Application UI or API (Team 1)"]
+  paths: ["intelligence/docintel/", "intelligence/worker/", "eval/parser/", "fixtures/pdf/", "fixtures/golden/cdr/"]
+  inputs: "PDF, DOCX, XLSX; job via worker API"
+  outputs: "canonical-document JSON, quality report, structured requirements, job-result"
+  deps: "Fixtures only for development; Mithun's worker API for integration"
+  mocks: "CLI: tip-intel parse file.pdf --out cdr.json needs no hub. A small fake hub tests the worker loop."
+  coord: "CDR changes with Nahyan and Jason; bbox units with Jason; worker API with Mithun"
+  phases: "P1 E-01 and E-02, P2 CDR, P3 worker and GeM extractor, P4 tables and checklist, P8 offline and performance"
+  decided: "Python 3.13, adapter interface, CDR v1 schema, Docling as first candidate"
+  pending: "Final parser and OCR after E-01 and E-02; layout model licence check"
+  accept: ["Table A yields 90 rows; criteria table marks sum to 100", "GEM-SIDBI key fields recovered after OCR", "All sample pages schema-valid or explicitly failed", "Repeated headers removed in all 214 RFP pages", "Killing the worker loses at most one chunk"]
+  unit: ["Page triage signals", "Money and date parser, including lakh and crore", "Continuation scoring", "Header detection", "Bilingual label matching"]
+  integ: ["Fake hub lease to result", "Parser swap passes adapter contract test", "Real hub at M1"]
+  fixtures: "FX-01 to FX-07, FX-11"
+  perf: "Record seconds per page for CPU and GPU; memory use; 214-page run stays within NFR-03"
+  artifacts: "CLI package, benchmark reports, golden CDR, ADR updates"
+  docs: "Parser guide and benchmark report"
+  demo: "Run the CLI on the 214-page RFP and the no-text bid, then show Table A intact, coverage report, and resume after killing the worker."
+Nahyan:
+  team: "Team 2: Document Intelligence and AI Engineering"
+  branch: nahyan
+  objective: "Deliver an evidence-grounded, abstaining extraction and compliance engine, with measured quality and a safe improvement loop."
+  owns: ["intelligence/aiengine: LLM client, extract, reconcile, rules, retrieval, compliance, evidence, packs", "eval/ harness and ground truth", "Model benchmarks", "Intelligence packs"]
+  not_owned: ["PDF parsing, OCR and worker runtime (Darshan)", "Application UI or API (Team 1)", "Deterministic GeM and table extractors (Darshan)"]
+  paths: ["intelligence/aiengine/", "eval/", "packs/", "fixtures/golden/requirements/", "fixtures/golden/compliance/"]
+  inputs: "CDR; company and product evidence; verified feedback"
+  outputs: "extracted-requirement, conflict-record, compliance-result, run-manifest, evaluation reports"
+  deps: "Golden CDR from Darshan (fixtures available early)"
+  mocks: "CLI: tip-intel extract cdr.json --out req.json. Fake LLM client returns canned outputs for tests."
+  coord: "Requirement fields with Jason and Mithun; CDR needs with Darshan; pack registry with Mithun"
+  phases: "P1 E-03 to E-07, P3 validation chain, P4 extractors and reconcile, P5 retrieval and compliance, P7 packs"
+  decided: "Exhaustive extraction, hybrid retrieval, computed confidence, verified quotes (ADR-009 to ADR-012, provisional)"
+  pending: "Final models; targets (O-03); cloud option (O-08)"
+  accept: ["Mandatory recall measured and at target, or honestly reported", "No claim displayed without verified quote", "200 CC vs 2000 CC never compliant", "Empty evidence yields insufficient_evidence", "MSE conflict detected with no winner", "QCBS example reproduces 83.3, 92.2, 97.3", "Rollback restores prior pack behaviour"]
+  unit: ["Quote verification", "Number check", "Unit conversion", "QCBS and NPV", "Fusion ranking", "Confidence bands"]
+  integ: ["CDR to requirements pipeline with fake LLM", "Real model smoke test", "Regression gate blocks a worse pack"]
+  fixtures: "FX-03, FX-04, FX-08 to FX-13"
+  perf: "Tokens per second, VRAM, RAM and total time per document recorded in manifests"
+  artifacts: "Engine package, evaluation reports, packs, ground truth"
+  docs: "Model card notes, prompt changelog, evaluation report"
+  demo: "Run extraction on the BoB package, show requirements with quotes, the MSE conflict, compliance with evidence and abstention, then the evaluation report and pack rollback."

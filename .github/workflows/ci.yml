@@ -1,0 +1,107 @@
+# CI baseline (T-003). Assumes GitHub Actions; the git host is still open (O-14).
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  docs-and-contracts:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install pyyaml==6.0.2 jsonschema==4.23.0 rfc3339-validator==0.1.4
+      - name: Branch name
+        if: github.event_name == 'pull_request'
+        run: python tools/check_repo_rules.py --branch "${{ github.head_ref }}"
+      - name: Repository rules
+        run: python tools/check_repo_rules.py
+      - name: Generated files are up to date
+        run: |
+          python tools/build_contracts.py
+          python tools/build_examples.py
+          python tools/build_artifacts.py
+          python tools/build_work_packages.py
+          python tools/extract_diagrams.py
+          git diff --exit-code
+      - name: Cross-document consistency
+        run: python tools/check_consistency.py
+      - name: Schemas reject invalid examples
+        run: python tools/check_contract_examples.py
+
+  api:
+    runs-on: ubuntu-24.04
+    services:
+      db:
+        image: pgvector/pgvector:0.8.1-pg18
+        env: {POSTGRES_USER: tip_owner, POSTGRES_PASSWORD: ci-owner, POSTGRES_DB: tip}
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U tip_owner" --health-interval 5s --health-retries 20
+    env:
+      TIP_OWNER_DSN: postgresql+psycopg://tip_owner:ci-owner@127.0.0.1:5432/tip
+      TIP_APP_DSN: postgresql+psycopg://tip_app:ci-app@127.0.0.1:5432/tip
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install -r apps/api/requirements.txt
+      - name: App role (as deploy/db-init does)
+        run: PGPASSWORD=ci-owner psql -h 127.0.0.1 -U tip_owner -d tip -c "CREATE ROLE tip_app LOGIN PASSWORD 'ci-app' NOBYPASSRLS"
+      - name: Migrations, upgrade and downgrade
+        working-directory: apps/api
+        run: alembic upgrade head && alembic downgrade base && alembic upgrade head
+      - name: Integration and contract tests (RLS, audit, worker API, mock worker)
+        working-directory: apps/api
+        run: pytest -q tests
+
+  intelligence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pdfplumber==0.11.10 httpx==0.28.1 pytest==9.2.0 jsonschema==4.26.0 referencing==0.37.0
+      - name: Worker runtime, validation chain, evaluation metrics
+        working-directory: intelligence
+        run: pytest -q tests
+
+  web:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "24"}
+      - working-directory: apps/web
+        run: npm ci && npm run typecheck && npm test && npm run build
+
+  e2e:
+    # M1 browser journey (P3-05) against the real hub and the mock worker. Written 17 Nov 2026; not yet run in CI (no git host, O-14).
+    runs-on: ubuntu-24.04
+    needs: [api, web]
+    env:
+      TIP_OWNER_PASSWORD: ci-owner
+      TIP_APP_PASSWORD: ci-app
+      TIP_DEV_EMAIL: desk@ci.test
+      TIP_DEV_PASSWORD: ci-desk-password
+      TIP_DEV_VIEWER_EMAIL: viewer@ci.test
+      TIP_DEV_VIEWER_PASSWORD: ci-viewer-password
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: "24"}
+      - name: Hub
+        run: |
+          docker compose -f deploy/compose.yaml up -d --build db api
+          for i in $(seq 1 60); do curl -sf http://127.0.0.1:8000/api/v1/health && break; sleep 3; done
+          A="docker compose -f deploy/compose.yaml exec -T"
+          $A api python -m tip_api.admin org "CI org"
+          $A -e TIP_NEW_PASSWORD=$TIP_DEV_PASSWORD api python -m tip_api.admin user "CI org" $TIP_DEV_EMAIL "CI Desk" bid_desk,presales,manager
+          $A -e TIP_NEW_PASSWORD=$TIP_DEV_VIEWER_PASSWORD api python -m tip_api.admin user "CI org" $TIP_DEV_VIEWER_EMAIL "CI Viewer" viewer
+          echo "TIP_WORKER_TOKEN=$($A api python -m tip_api.admin worker "CI org" mock-worker parse_document | tail -1)" >> $GITHUB_ENV
+      - name: Mock worker
+        run: docker compose -f deploy/compose.yaml --profile mock up -d mock-worker
+      - working-directory: apps/web
+        run: npm ci && npx playwright install --with-deps chromium && npm run e2e

@@ -1,0 +1,25 @@
+# TLS front end for office use (P8, D-015). Started with: docker compose -f deploy/compose.yaml --profile lan up -d
+# Serves the built web app (npm --prefix apps/web run build) and passes /api to the hub. "tls internal" makes a
+# certificate from Caddy's own local authority; install its root (docker compose ... exec proxy cat
+# /data/caddy/pki/authorities/local/root.crt) on the office machines once, or replace it with the company certificate.
+{$TIP_SITE_ADDRESS:localhost} {
+	tls internal
+	encode gzip
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		-Server
+	}
+	handle /api/* {
+		reverse_proxy api:8000
+	}
+	handle {
+		root * /srv/web
+		try_files {path} /index.html
+		file_server
+	}
+	request_body {
+		max_size 110MB
+	}
+}

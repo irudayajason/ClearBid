@@ -1,0 +1,91 @@
+# Development and Solo-profile environment (T-301). Provisional until Gate 2 and Gate 3.
+# Copy .env.example to .env and set real passwords; .env is git-ignored.
+name: tip
+services:
+  db:
+    image: pgvector/pgvector:0.8.1-pg18
+    environment:
+      POSTGRES_USER: tip_owner
+      POSTGRES_PASSWORD: ${TIP_OWNER_PASSWORD:?set in .env}
+      POSTGRES_DB: tip
+      TIP_APP_PASSWORD: ${TIP_APP_PASSWORD:?set in .env}
+      TIP_MIGRATOR_PASSWORD: ${TIP_MIGRATOR_PASSWORD:-}    # D-015: non-superuser role that owns the schema and migrates
+    volumes:
+      - db:/var/lib/postgresql
+      - ./db-init:/docker-entrypoint-initdb.d:ro
+    ports: ["127.0.0.1:${TIP_DB_PORT:-55432}:5432"]   # 55432 avoids clashing with another local PostgreSQL
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U tip_owner -d tip"]
+      interval: 5s
+      retries: 20
+
+  api:
+    build: {context: .., dockerfile: apps/api/Dockerfile}
+    environment:
+      # D-015: with TIP_MIGRATOR_USER set the hub migrates as the non-superuser owner; tip_owner stays for maintenance
+      TIP_OWNER_DSN: postgresql+psycopg://${TIP_MIGRATOR_USER:-tip_owner}:${TIP_MIGRATOR_PASSWORD:-${TIP_OWNER_PASSWORD}}@db:5432/tip
+      TIP_APP_DSN: postgresql+psycopg://tip_app:${TIP_APP_PASSWORD}@db:5432/tip
+      TIP_STORAGE_DIR: /data/files
+      TIP_CONTRACTS_DIR: /app/contracts
+      TIP_COOKIE_SECURE: ${TIP_COOKIE_SECURE:-0}             # 1 behind the TLS proxy (profile lan)
+      # D-016: upload fast lane and the key that encrypts the AI provider key typed in the portal
+      TIP_FAST_LANE: ${TIP_FAST_LANE:-1}
+      TIP_SECRET_KEY: ${TIP_SECRET_KEY:-}
+      # D-017: sign-up, Google, mobile one-time code
+      TIP_SIGNUP_ENABLED: ${TIP_SIGNUP_ENABLED:-1}
+      TIP_SIGNUP_ORG: ${TIP_SIGNUP_ORG:-}
+      TIP_MFA_REQUIRED: ${TIP_MFA_REQUIRED:-1}
+      TIP_SMS_PROVIDER: ${TIP_SMS_PROVIDER:-console}
+      TIP_SMS_DEV_ECHO: ${TIP_SMS_DEV_ECHO:-0}
+      TIP_OTP_FIXED_CODE: ${TIP_OTP_FIXED_CODE:-}
+      TIP_OTP_CHANNEL: ${TIP_OTP_CHANNEL:-sms}               # D-019: sms | email
+      TIP_EMAIL_PROVIDER: ${TIP_EMAIL_PROVIDER:-console}     # console | smtp | fixed
+      TIP_EMAIL_DEV_ECHO: ${TIP_EMAIL_DEV_ECHO:-0}
+      TIP_SMTP_HOST: ${TIP_SMTP_HOST:-}
+      TIP_SMTP_PORT: ${TIP_SMTP_PORT:-587}
+      TIP_SMTP_USER: ${TIP_SMTP_USER:-}
+      TIP_SMTP_PASSWORD: ${TIP_SMTP_PASSWORD:-}
+      TIP_SMTP_FROM: ${TIP_SMTP_FROM:-}
+      TIP_TWILIO_SID: ${TIP_TWILIO_SID:-}
+      TIP_TWILIO_TOKEN: ${TIP_TWILIO_TOKEN:-}
+      TIP_TWILIO_FROM: ${TIP_TWILIO_FROM:-}
+      TIP_FAST2SMS_KEY: ${TIP_FAST2SMS_KEY:-}
+      TIP_FAST2SMS_ROUTE: ${TIP_FAST2SMS_ROUTE:-q}
+      TIP_FAST2SMS_SENDER: ${TIP_FAST2SMS_SENDER:-}
+      TIP_FAST2SMS_TEMPLATE: ${TIP_FAST2SMS_TEMPLATE:-}
+      TIP_GOOGLE_CLIENT_ID: ${TIP_GOOGLE_CLIENT_ID:-}
+      TIP_GOOGLE_CLIENT_SECRET: ${TIP_GOOGLE_CLIENT_SECRET:-}
+      TIP_PUBLIC_URL: ${TIP_PUBLIC_URL:-http://localhost:5173}
+    volumes: [files:/data/files]
+    depends_on: {db: {condition: service_healthy}}
+    restart: unless-stopped
+    ports: ["127.0.0.1:${TIP_API_PORT:-8000}:8000"]
+
+  mock-worker:
+    profiles: [mock]
+    build: {context: .., dockerfile: apps/api/Dockerfile}
+    command: ["python", "-m", "mock_worker", "--loop"]
+    environment:
+      TIP_HUB_URL: http://api:8000
+      TIP_WORKER_TOKEN: ${TIP_WORKER_TOKEN:-}
+      PYTHONPATH: /app/tools:/app/intelligence
+    depends_on: [api]
+    restart: unless-stopped
+
+  proxy:                                                   # P8, D-015: TLS front end for office use
+    profiles: [lan]
+    image: caddy:2.10.2
+    environment:
+      TIP_SITE_ADDRESS: ${TIP_SITE_ADDRESS:-localhost}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ../apps/web/dist:/srv/web:ro
+      - caddy:/data
+    ports: ["${TIP_HTTPS_PORT:-443}:443"]
+    depends_on: [api]
+    restart: unless-stopped
+
+volumes:
+  db:
+  files:
+  caddy:
