@@ -1,0 +1,60 @@
+# Real tender packages, company documents and pre-bid replies stay outside the repository.
+*.pdf
+*.docx
+*.xlsx
+*.zip
+!fixtures/**
+
+# Private evaluation material: only hashes and labels are committed.
+eval/sources/
+eval/private/
+
+# Backups hold tender documents (deploy/scripts/backup.sh)
+backups/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Models and runtime data
+models/
+*.gguf
+data_runtime/
+
+# Raw experiment outputs that contain tender text or model output quoting it stay local (kept on disk, not in git).
+experiments/results/**/cdr_*.json
+experiments/results/**/ocr_text_*.json
+experiments/results/**/calls_*.json
+experiments/results/**/top10_missed_sentences.json
+experiments/results/*.log
+
+# Local runtime
+.data/
+apps/web/src/contracts/generated.ts
+.claude/
+
+# Browser test output (screenshots show tender pages)
+apps/web/test-results/
+apps/web/playwright-report/
+
+# Old copy of the docs from 2 Nov 2026, kept on disk only
+/tender-platform-docs/
+experiments/results/**/sample_*.json
+
+# Local secrets typed by hand (D-016): never commit
+API Key.md
+*.secret_key
+.secret_key
